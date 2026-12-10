@@ -43,13 +43,13 @@ describe('LikeButton', () => {
     const { unmount } = renderButton(MEMBER, { count: 12 });
     const button = screen.getByRole('button', { name: '좋아요 (12)' });
     expect(button).toHaveAttribute('aria-pressed', 'false');
-    expect(button).toHaveTextContent('♡');
+    expect(button.querySelector("[data-icon='heartOutline']")).not.toBeNull();
     unmount();
 
     renderButton(MEMBER, { liked: true, count: 13 });
     const pressed = screen.getByRole('button', { name: '좋아요 취소 (13)' });
     expect(pressed).toHaveAttribute('aria-pressed', 'true');
-    expect(pressed).toHaveTextContent('♥');
+    expect(pressed.querySelector("[data-icon='heart']")).not.toBeNull();
     expect(screen.getByTestId('like-count')).toHaveTextContent('13');
   });
 
@@ -134,7 +134,8 @@ describe('LikeButton', () => {
 
     expect(screen.queryByRole('button')).toBeNull();
     expect(screen.getByTestId('like-count')).toHaveTextContent('12');
-    expect(screen.getByLabelText('좋아요 12')).toHaveTextContent('♥12');
+    expect(screen.getByLabelText('좋아요 12')).toHaveTextContent('12');
+    expect(screen.getByLabelText('좋아요 12').querySelector("[data-icon='heart']")).not.toBeNull();
   });
 
   it('401·403 응답도 같은 안내로 바꾼다', async () => {

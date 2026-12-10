@@ -5,6 +5,7 @@ import type { ViewerFlags } from '../api/types/viewerFlags';
 import AuthPrompt from '../features/auth-gate/AuthPrompt';
 import { useAuthGate } from '../features/auth-gate/useAuthGate';
 import VisibilitySelect from '../features/visibility/VisibilitySelect';
+import LineIcon from './LineIcon';
 
 export interface PostActionsProps {
   /** 005 상세 응답의 `viewer` (서버 판정) */
@@ -101,7 +102,7 @@ export default function PostActions({
             </button>
           )}
           <span data-testid="post-actions-like-count" aria-label={`좋아요 ${likeCount}`}>
-            ♥ {likeCount.toLocaleString('ko-KR')}
+            <LineIcon name="heart" /> {likeCount.toLocaleString('ko-KR')}
           </span>
         </>
       ) : (

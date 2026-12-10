@@ -203,7 +203,7 @@ describe('PostDetailPage — 작성자', () => {
 
     renderDetail();
 
-    expect(await screen.findByTestId('private-badge')).toHaveTextContent('🔒 비공개');
+    expect(await screen.findByTestId('private-badge')).toHaveTextContent('비공개');
     expect(screen.getByText('나만 볼 수 있는 글이에요')).toBeInTheDocument();
     expect(screen.getByText('2026.09.30')).toBeInTheDocument();
   });

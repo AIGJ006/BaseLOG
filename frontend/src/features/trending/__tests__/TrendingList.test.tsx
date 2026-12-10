@@ -61,7 +61,12 @@ describe('TrendingList', () => {
     for (const article of screen.getAllByTestId('post-card')) {
       expect(article.textContent).not.toMatch(/^\s*\d+\s*위|#\d+\b/);
     }
-    expect(screen.queryByText(/^1$/)).not.toBeInTheDocument();
+    // 댓글·좋아요 수 칸 말고는 숫자만 있는 글자(순위)가 없다
+    expect(
+      screen
+        .queryAllByText(/^1$/)
+        .filter((el) => !el.matches("[data-testid='card-comments'], [data-testid='card-likes']")),
+    ).toHaveLength(0);
     expect(String(requestsTo(fetchMock, 'GET', '/api/posts/trending')[0][0])).toBe(
       '/api/posts/trending',
     );

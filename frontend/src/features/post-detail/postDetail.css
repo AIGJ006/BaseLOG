@@ -120,7 +120,7 @@
   padding: 0.75em 1.25em;
   border-left: 4px solid var(--color-brand);
   background: var(--color-code-bg);
-  border-radius: 0 0.5rem 0.5rem 0;
+  border-radius: 0 2px 2px 0;
 }
 
 .post-detail-content blockquote > :last-child {
@@ -138,14 +138,14 @@
   margin: 1.5em 0;
   padding: 1rem 1.25rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: 2px;
   font-size: 0.875rem;
   line-height: 1.7;
 }
 
 .post-detail-content :not(pre) > code {
   padding: 0.15em 0.4em;
-  border-radius: 0.3rem;
+  border-radius: 2px;
   font-size: 0.875em;
 }
 
@@ -165,7 +165,7 @@
 }
 
 .post-detail-content img {
-  border-radius: 0.5rem;
+  border-radius: 2px;
 }
 
 /* 함께 쓴 사람 (공동 작업자) — 작성자·날짜 줄 아래 한 줄 */

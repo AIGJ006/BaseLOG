@@ -3,6 +3,7 @@ import { listAttachments } from '../../api/attachments';
 import type { Attachment } from '../../api/attachments';
 import { formatFileSize } from './fileSize';
 import './attachment.css';
+import LineIcon from '../../components/LineIcon';
 
 /** 글 읽기 화면 본문 아래의 첨부파일 목록 (018 US2). 첨부가 없으면 그리지 않는다. 이름을 누르면 내려받는다. */
 export default function PostAttachments({ postId }: { postId: number }) {
@@ -30,7 +31,7 @@ export default function PostAttachments({ postId }: { postId: number }) {
         {items.map((a) => (
           <li key={a.id} className="attachment-list__item">
             <span className="attachment-list__icon" aria-hidden="true">
-              📎
+              <LineIcon name="clip" />
             </span>
             <a className="attachment-list__name" href={a.downloadUrl} download={a.name}>
               {a.name}

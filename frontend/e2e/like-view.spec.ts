@@ -68,7 +68,7 @@ test.describe('좋아요·조회수 (009)', () => {
     const { url } = await publish(author.page, postId, `좋아요 E2E ${stamp}`, '좋아요 본문');
     const postPath = pathOf(url);
     await author.page.goto(postPath);
-    await expect(author.page.getByTestId('like-count')).toHaveText(/♥\s*0/);
+    await expect(author.page.getByTestId('like-count')).toHaveText(/^\s*0\s*$/);
     await expect(likeButton(author.page)).toHaveCount(0);
 
     // 독자
