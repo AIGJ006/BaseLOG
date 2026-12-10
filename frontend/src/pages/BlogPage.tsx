@@ -296,7 +296,7 @@ export default function BlogPage({ headerSlot = null, sidebarSlot = null }: Blog
       {header === null ? (
         <div aria-busy="true" style={{ minHeight: '4rem' }} />
       ) : (
-        <div className="blog-hero">
+        <div className={header.bannerImageUrl ? 'blog-hero' : 'blog-hero blog-hero--plain'}>
           <NestVisitBeacon handle={header.handle} isMe={header.isMe} />
           <div
             className="blog-banner"
