@@ -1,8 +1,4 @@
-/* 홈 한 줄 글 목록 (PostRow). 색은 토큰만 쓴다. */
-.post-row-list {
-  border-top: 1px solid var(--color-border);
-}
-
+/* 홈 한 줄 글 목록 (PostRow). 위는 탭 밑줄이 있어 줄 아래에만 구분선. 색은 토큰만 쓴다. */
 .post-row {
   display: flex;
   gap: 1.5rem;
