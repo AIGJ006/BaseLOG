@@ -32,7 +32,7 @@ export interface ConflictDeps {
 /** 배너 문구 (FR-021). 시각은 서버에 저장된 시각(서울). */
 export function conflictBannerText(savedAt: string): string {
   const time = formatSavedAt(savedAt);
-  return `⚠ 다른 탭이나 기기에서 이 글이 수정되었어요${time ? `(${time})` : ''}. 지금 내용은 이 기기에만 저장되고 있어요.`;
+  return `다른 탭이나 기기에서 이 글이 수정되었어요${time ? `(${time})` : ''}. 지금 내용은 이 기기에만 저장되고 있어요.`;
 }
 
 /** 409 `VERSION_CONFLICT` 오류의 `details.server`. 다른 오류면 null. */

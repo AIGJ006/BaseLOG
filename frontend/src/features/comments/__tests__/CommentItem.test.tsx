@@ -191,7 +191,7 @@ describe('CommentItem', () => {
     await waitFor(() => expect(document.getElementById('comment-3')).toBeNull());
     expect(document.getElementById('comment-4')).toBeNull();
     expect(screen.getByRole('heading', { name: '댓글 0' })).toBeInTheDocument();
-    expect(screen.getByText('첫 댓글을 남겨 보세요')).toBeInTheDocument();
+    expect(screen.getByText('아직 댓글이 없어요')).toBeInTheDocument();
   });
 
   it('숨긴 내 댓글을 지우면 머리말 수는 그대로 (이미 빠짐)', async () => {

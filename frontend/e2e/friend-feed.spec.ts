@@ -201,7 +201,7 @@ test.describe('친구·피드', () => {
     }
     await d.page.goto('/friends');
     await expect(d.page.getByTestId('empty-feed')).toContainText(
-      '아직 친구가 없어요. 홈에서 마음에 드는 둥지를 찾아 친구 요청을 보내 보세요',
+      '아직 친구가 없어요. 홈에서 둥지를 찾아 친구 요청을 보낼 수 있어요',
     );
     await expect(d.page.getByTestId('empty-feed').getByRole('link', { name: '홈' })).toBeVisible();
 

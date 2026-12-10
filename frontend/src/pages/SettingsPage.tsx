@@ -134,7 +134,6 @@ function SettingsScreen() {
     <main className="settings-page settings-tabs-page">
       <header className="settings-head">
         <h1>설정</h1>
-        <p className="settings-lead">프로필과 계정, 화면, 알림, 이용약관을 한곳에서 관리해요.</p>
       </header>
       <div className="settings-layout">
         <div

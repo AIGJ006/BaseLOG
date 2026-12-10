@@ -72,7 +72,7 @@ test.describe('여러 탭에서 같은 글을 고쳐도 몰래 덮어쓰지 않�
     await tabB.getByRole('alertdialog').getByRole('button', { name: '저장', exact: true }).click();
     await expect(dialog).toHaveCount(0);
     await expect(tabB.getByRole('alert').filter({ hasText: BANNER })).toHaveCount(0);
-    await expect(tabB.locator('.save-status')).toHaveText(/^✓ 저장됨 \d{2}:\d{2}$/);
+    await expect(tabB.locator('.save-status')).toHaveText(/^저장됨 \d{2}:\d{2}$/);
 
     // ③ 다시 충돌 → [새 임시글로 따로 저장] → 새 글로 이동
     // A 탭은 ②에서 B가 덮어쓴 버전을 모르므로 새로 연 뒤 저장한다

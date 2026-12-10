@@ -105,7 +105,7 @@ describe('LikeButton', () => {
 
     await user.click(screen.getByRole('button', { name: '좋아요 (12)' }));
 
-    expect(screen.getByRole('status')).toHaveTextContent('로그인하고 좋아요를 눌러 보세요');
+    expect(screen.getByRole('status')).toHaveTextContent('로그인하면 좋아요를 누를 수 있어요');
     expect(screen.getByRole('link', { name: '로그인' })).toHaveAttribute(
       'href',
       `/login?returnTo=${encodeURIComponent('/@kim755030/posts/7?comment=3')}`,

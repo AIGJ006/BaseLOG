@@ -51,7 +51,7 @@ function showLocalImages(root: HTMLElement | null, localImages?: ReadonlyMap<str
 function messageOf(error: unknown): string {
   if (error instanceof ApiError) {
     if (error.status === 429) {
-      return '미리보기 요청이 많아요 — 잠시 후 다시 보여 드려요';
+      return '미리보기 요청이 많아요. 잠시 후 다시 보여 드려요';
     }
     if (error.code === 'CONTENT_TOO_COMPLEX' || error.code === 'CONTENT_TOO_LONG') {
       return error.message;

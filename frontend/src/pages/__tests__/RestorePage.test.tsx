@@ -92,13 +92,13 @@ describe('RestorePage (015 T033, docs/44 §3)', () => {
     expect(screen.getByRole('button', { name: '로그아웃' })).toBeInTheDocument();
   });
 
-  it('[복구하기] 성공 → 홈 + "다시 오신 걸 환영해요"', async () => {
+  it('[복구하기] 성공 → 홈 + "계정을 복구했어요"', async () => {
     const mock = routes(withdrawnMe(new Date(Date.now() + 10 * DAY).toISOString()));
     const user = userEvent.setup();
     renderPage();
     await user.click(await screen.findByRole('button', { name: '복구하기' }));
     expect(await screen.findByText('홈 화면')).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('다시 오신 걸 환영해요');
+    expect(screen.getByRole('status')).toHaveTextContent('계정을 복구했어요');
     expect(requestsTo(mock, 'POST', '/api/me/restore')).toHaveLength(1);
   });
 

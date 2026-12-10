@@ -295,7 +295,7 @@ export default function ManageCategoriesPage() {
       {tops.length === 0 ? (
         <div className="category-card category-empty">
           <p className="category-empty__title">아직 카테고리가 없어요</p>
-          <p>위에서 첫 카테고리를 만들어 보세요. 예: 개발, 여행, 일상</p>
+          <p>위 칸에 이름을 넣어 만들어요. 예: 개발, 여행, 일상</p>
         </div>
       ) : (
         <ul className="category-card category-list" aria-label="카테고리 목록">

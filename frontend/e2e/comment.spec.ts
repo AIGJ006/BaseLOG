@@ -122,11 +122,11 @@ test.describe('댓글 (007 quickstart §3)', () => {
       finished[new URL(request.url()).pathname] ??= Date.now();
     });
     await guest.goto(path);
-    await expect(guest.getByText('로그인하고 댓글을 남겨 보세요')).toBeVisible();
+    await expect(guest.getByText('로그인하면 댓글을 쓸 수 있어요')).toBeVisible();
     await expect(
       guest.getByTestId('comment-section').getByRole('link', { name: '로그인', exact: true }),
     ).toBeVisible();
-    await expect(guest.getByText('첫 댓글을 남겨 보세요')).toBeVisible();
+    await expect(guest.getByText('아직 댓글이 없어요')).toBeVisible();
     const detailApi = `/api/posts/${postId}`;
     const commentsApi = `/api/posts/${postId}/comments`;
     expect(started[commentsApi], '댓글 요청이 나감').toBeDefined();
@@ -209,7 +209,7 @@ test.describe('댓글 (007 quickstart §3)', () => {
     await mainOf(b, bReplyId).getByRole('button', { name: '삭제' }).click();
     await b.getByRole('dialog').getByRole('button', { name: '삭제' }).click();
     await expect(comment(b, rootId)).toHaveCount(0);
-    await expect(b.getByText('첫 댓글을 남겨 보세요')).toBeVisible();
+    await expect(b.getByText('아직 댓글이 없어요')).toBeVisible();
     await page.reload();
     await expect(page.getByRole('heading', { name: '댓글 0' })).toBeVisible();
 

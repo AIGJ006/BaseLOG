@@ -6,7 +6,7 @@ import { ApiError } from '../../api/client';
  */
 export const COMMENT_TEXT = {
   heading: (count: number) => `댓글 ${count}`,
-  empty: '첫 댓글을 남겨 보세요',
+  empty: '아직 댓글이 없어요',
   loading: '불러오는 중…',
   loadFailed: '불러오지 못했어요',
   retry: '다시 시도',
@@ -22,8 +22,8 @@ export const COMMENT_TEXT = {
   postAuthorBadge: '작성자',
   replyToWithdrawn: '@탈퇴한 사용자에게',
   replyTo: (nickname: string) => `@${nickname}에게`,
-  placeholder: '댓글을 남겨 보세요',
-  replyPlaceholder: '답글을 남겨 보세요',
+  placeholder: '댓글 쓰기',
+  replyPlaceholder: '답글 쓰기',
   submit: '등록',
   submitting: '등록 중…',
   save: '저장',
@@ -33,7 +33,7 @@ export const COMMENT_TEXT = {
   edit: '수정',
   remove: '삭제',
   removing: '삭제 중…',
-  loginPrompt: '로그인하고 댓글을 남겨 보세요',
+  loginPrompt: '로그인하면 댓글을 쓸 수 있어요',
   login: '로그인',
   verifyPrompt: '이메일 인증 후 댓글을 쓸 수 있어요',
   replyLabel: (nickname: string) => `${nickname}님 댓글에 답글`,

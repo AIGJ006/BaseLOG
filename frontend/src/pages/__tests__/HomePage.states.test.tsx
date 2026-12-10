@@ -158,10 +158,10 @@ describe('HomePage — 상태·복원', () => {
     renderHome({ ...ME, emailVerified: true } as MeSummary);
 
     expect(await screen.findByText(EMPTY_HOME_TEXT)).toBeInTheDocument();
-    expect(EMPTY_HOME_TEXT).toBe('아직 올라온 글이 없어요. 첫 글의 주인공이 되어 보세요');
+    expect(EMPTY_HOME_TEXT).toBe('아직 올라온 글이 없어요');
     expect(screen.getByRole('link', { name: '글쓰기' })).toHaveAttribute('href', '/write/new');
     expect(screen.queryByRole('link', { name: '로그인' })).not.toBeInTheDocument();
-    expect(screen.queryByText('모든 글을 다 봤어요')).not.toBeInTheDocument();
+    expect(screen.queryByText('마지막 글이에요')).not.toBeInTheDocument();
   });
 
   it('글이 하나도 없으면 비회원에게는 같은 문구와 [로그인]', async () => {

@@ -4,7 +4,7 @@ import './siteNews.css';
 
 type Props = {
   title: string;
-  intro: string;
+  intro?: string;
   notes: Note[];
   /** 이 화면 주소 (`/notices`·`/releases`). 글 하나는 `{basePath}/{id}` */
   basePath: string;
@@ -59,7 +59,7 @@ export default function SiteNewsPage({ title, intro, notes, basePath, showId = f
     <main className="site-news">
       <header className="site-news-header">
         <h1>{title}</h1>
-        <p>{intro}</p>
+        {intro ? <p>{intro}</p> : null}
       </header>
       {notes.length === 0 ? (
         <p className="site-news-empty">아직 올라온 글이 없어요</p>

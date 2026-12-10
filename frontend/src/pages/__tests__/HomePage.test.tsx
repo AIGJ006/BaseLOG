@@ -106,7 +106,7 @@ describe('HomePage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: '더 보기' }));
 
-    await waitFor(() => expect(screen.getByText('모든 글을 다 봤어요')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('마지막 글이에요')).toBeInTheDocument());
     expect(screen.queryByRole('button', { name: '더 보기' })).not.toBeInTheDocument();
   });
 

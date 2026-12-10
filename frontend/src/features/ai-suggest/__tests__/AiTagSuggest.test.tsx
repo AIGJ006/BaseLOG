@@ -162,7 +162,7 @@ describe('AiTagSuggest', () => {
     [
       '422',
       apiError(422, 'CONTENT_TOO_SHORT', { minChars: 100, length: 42 }),
-      '글을 조금 더 쓴 뒤 추천받아 보세요',
+      '글을 조금 더 쓰면 추천받을 수 있어요',
     ],
     [
       '503 FAILED',
@@ -183,7 +183,7 @@ describe('AiTagSuggest', () => {
     [
       '429',
       apiError(429, 'AI_DAILY_LIMIT', { resetAt: '2026-10-14T15:00:00Z' }),
-      '오늘 추천을 모두 썼어요. 내일 다시 써 보세요',
+      '오늘 추천을 모두 썼어요. 내일 다시 쓸 수 있어요',
     ],
   ])('%s 문구', async (_name, error, text) => {
     const user = userEvent.setup();
