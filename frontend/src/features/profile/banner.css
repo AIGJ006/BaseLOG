@@ -207,3 +207,29 @@
     bottom: auto;
   }
 }
+
+/* 2026-12-10 배너 사진이 없으면 넓은 빈 면 대신 낮은 단색 띠만 두고, 프로필은 띠 아래에 놓는다(흐려지는 면 없음) */
+.blog-hero--plain > .blog-banner {
+  aspect-ratio: 8 / 1;
+}
+
+@media (min-width: 720px), (pointer: fine) {
+  .blog-hero.blog-hero--plain {
+    display: block;
+  }
+
+  .blog-hero--plain > .blog-banner {
+    aspect-ratio: 8 / 1;
+  }
+
+  .blog-hero--plain > .blog-header--banner {
+    margin: 1rem 0 0;
+    padding: 0 1.25rem;
+    background: none;
+  }
+
+  .blog-hero--plain .blog-banner__edit {
+    top: auto;
+    bottom: 0.5rem;
+  }
+}
