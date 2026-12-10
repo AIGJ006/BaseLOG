@@ -88,7 +88,7 @@ describe('AuthorStatusBanner', () => {
   it('비공개 글은 🔒 비공개 표시와 "나만 볼 수 있는 글이에요"', () => {
     renderBanner({ visibility: 'PRIVATE' });
 
-    expect(screen.getByTestId('private-badge')).toHaveTextContent('🔒 비공개');
+    expect(screen.getByTestId('private-badge')).toHaveTextContent('비공개');
     expect(screen.getByText(PRIVATE_NOTICE)).toBeInTheDocument();
     expect(PRIVATE_NOTICE).toBe('나만 볼 수 있는 글이에요');
   });
@@ -96,7 +96,7 @@ describe('AuthorStatusBanner', () => {
   it('친구 공개 글은 👥 친구 공개 표시와 "나와 친구만 볼 수 있는 글이에요"', () => {
     renderBanner({ visibility: 'FRIENDS' });
 
-    expect(screen.getByTestId('private-badge')).toHaveTextContent('👥 친구 공개');
+    expect(screen.getByTestId('private-badge')).toHaveTextContent('친구 공개');
     expect(screen.getByText('나와 친구만 볼 수 있는 글이에요')).toBeInTheDocument();
   });
 

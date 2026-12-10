@@ -21,7 +21,7 @@ describe('VisibilitySelect', () => {
     resetClientForTests();
   });
 
-  it('선택지는 "🌐 전체 공개"·"👥 친구 공개"·"🔒 나만 보기" 세 개다', () => {
+  it('선택지는 "전체 공개"·"친구 공개"·"나만 보기" 세 개다', () => {
     render(<VisibilitySelect value="PUBLIC" onChange={() => {}} />);
 
     const select = screen.getByRole('combobox', { name: '공개 범위' });
@@ -30,9 +30,9 @@ describe('VisibilitySelect', () => {
       o.textContent,
     ]);
     expect(options).toEqual([
-      ['PUBLIC', '🌐 전체 공개'],
-      ['FRIENDS', '👥 친구 공개'],
-      ['PRIVATE', '🔒 나만 보기'],
+      ['PUBLIC', '전체 공개'],
+      ['FRIENDS', '친구 공개'],
+      ['PRIVATE', '나만 보기'],
     ]);
     expect(select).toHaveValue('PUBLIC');
   });
@@ -139,23 +139,23 @@ describe('VisibilitySelect', () => {
 
     const select = screen.getByRole('combobox', { name: '새 글 기본 공개 범위' });
     expect(Array.from((select as HTMLSelectElement).options).map((o) => o.textContent)).toEqual([
-      '🌐 전체 공개',
-      '👥 친구 공개',
-      '🔒 나만 보기',
+      '전체 공개',
+      '친구 공개',
+      '나만 보기',
     ]);
     await user.selectOptions(select, 'PRIVATE');
     expect(onChange).toHaveBeenCalledWith('PRIVATE');
     expect(mock).not.toHaveBeenCalled();
   });
 
-  it('US8 "👥 친구 공개" 선택지가 전체 공개와 나만 보기 사이에 나온다', () => {
+  it('US8 "친구 공개" 선택지가 전체 공개와 나만 보기 사이에 나온다', () => {
     render(<VisibilitySelect value="PUBLIC" onChange={() => {}} />);
 
     const select = screen.getByRole('combobox', { name: '공개 범위' });
     expect(Array.from((select as HTMLSelectElement).options).map((o) => o.textContent)).toEqual([
-      '🌐 전체 공개',
-      '👥 친구 공개',
-      '🔒 나만 보기',
+      '전체 공개',
+      '친구 공개',
+      '나만 보기',
     ]);
   });
 
@@ -195,8 +195,8 @@ describe('VisibilitySelect', () => {
         disabledHint="공동 작업자가 있는 글은 나만 보기로 할 수 없어요"
       />,
     );
-    expect(screen.getByRole('option', { name: '🔒 나만 보기' })).toBeDisabled();
-    expect(screen.getByRole('option', { name: '🌐 전체 공개' })).toBeEnabled();
+    expect(screen.getByRole('option', { name: '나만 보기' })).toBeDisabled();
+    expect(screen.getByRole('option', { name: '전체 공개' })).toBeEnabled();
     expect(
       screen.getByText('공동 작업자가 있는 글은 나만 보기로 할 수 없어요'),
     ).toBeInTheDocument();

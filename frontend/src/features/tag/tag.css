@@ -25,7 +25,7 @@
   max-width: 100%;
   min-width: 0;
   border: 1px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: 0;
   padding: 0.125rem 0.25rem 0.125rem 0.625rem;
   background: var(--color-surface);
   cursor: grab;
@@ -108,7 +108,7 @@
   max-height: 16rem;
   overflow-y: auto;
   border: 1px solid var(--color-border);
-  border-radius: 0.625rem;
+  border-radius: 0;
   background: var(--color-surface);
 }
 
@@ -140,7 +140,7 @@
   display: inline-block;
   max-width: 100%;
   padding: 0.125rem 0.5rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--color-border);
   background: var(--color-code-bg);
   color: inherit;

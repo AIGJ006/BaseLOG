@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getMemberNest, type NestLook } from '../../api/nest';
 import DefaultAvatar from '../../components/DefaultAvatar';
 import NestScene from './NestScene';
+import PixelIcon from '../../components/PixelIcon';
 
 /** 둥지 프로필 사진 크기(px). 실제 크기는 nest.css의 `--blog-avatar-size`(컴퓨터 160, 휴대폰 120)가 정한다 */
 const BLOG_AVATAR_SIZE = 160;
@@ -92,7 +93,7 @@ export default function BlogAvatar({
         photo
       )}
       <span className="blog-avatar__badge" aria-hidden="true">
-        {showBird ? '🙂' : '🐣'}
+        <PixelIcon name={showBird ? 'face' : 'bird'} />
       </span>
     </button>
   );

@@ -32,7 +32,7 @@
   gap: 0.5rem;
   min-width: 0;
   padding: 0.375rem 0.25rem;
-  border-radius: 0.5rem;
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -86,7 +86,7 @@
 .collaborator-note {
   margin: 0 0 0.5rem;
   padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: 0;
   font-size: 0.8125rem;
   background: var(--color-warning-bg);
   border: 1px solid var(--color-warning-border);

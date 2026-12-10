@@ -12,7 +12,7 @@
   min-height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
   color: var(--color-text);
 }
@@ -28,7 +28,7 @@
   right: 2px;
   min-width: 1.15rem;
   padding: 0 0.3rem;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--color-danger);
   color: var(--color-bg); /* 016 대비 표: --color-danger 위 글자는 --color-bg */
   font-size: 0.7rem;
@@ -47,8 +47,8 @@
   overflow-y: auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 16px var(--color-shadow);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--color-pixel-shadow);
 }
 
 /* 좁은 화면: 종 위치와 관계없이 화면 안에 들어오게 고정 */
@@ -218,7 +218,7 @@ strong.notification-text {
   height: 1.5rem;
   padding: 0;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--thumb-empty);
 }
 

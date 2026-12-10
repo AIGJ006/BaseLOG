@@ -26,6 +26,7 @@ import {
   REASON_TEXT,
 } from '../features/nest/nestMessages';
 import '../features/nest/nest.css';
+import PixelIcon from '../components/PixelIcon';
 
 const LOAD_FAILED_TEXT = '둥지를 불러오지 못했어요';
 
@@ -369,9 +370,10 @@ function ItemButton({
     const short = balance < item.price;
     return (
       <button type="button" className="nest-buy" disabled={busy || short} onClick={onUnlock}>
+        <PixelIcon name="lock" />{' '}
         {short
-          ? `🔒 ${(item.price - balance).toLocaleString('ko-KR')}점 모자라요`
-          : `🔒 ${item.price.toLocaleString('ko-KR')}점으로 해금`}
+          ? `${(item.price - balance).toLocaleString('ko-KR')}점 모자라요`
+          : `${item.price.toLocaleString('ko-KR')}점으로 해금`}
       </button>
     );
   }

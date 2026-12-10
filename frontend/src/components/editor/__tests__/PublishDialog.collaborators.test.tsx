@@ -200,7 +200,7 @@ describe('PublishDialog — 공동 작업자 고르기', () => {
     });
     renderDialog();
     await screen.findByRole('checkbox', { name: /둘/ });
-    expect(screen.getByRole('option', { name: '🔒 나만 보기' })).toBeDisabled();
+    expect(screen.getByRole('option', { name: '나만 보기' })).toBeDisabled();
     expect(screen.getByText(COLLABORATORS_NO_PRIVATE)).toBeInTheDocument();
   });
 

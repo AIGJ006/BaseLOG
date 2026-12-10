@@ -2,7 +2,28 @@
  * 공통 기본 스타일 (공통 머리말 작업). 기능 화면의 개별 스타일은 건드리지 않도록 요소 기본값만 최소로 정한다.
  * 색은 tokens.css의 토큰만 쓴다(016 FR-011). 색이 서서히 바뀌는 transition은 두지 않는다(016 FR-010).
  */
+/*
+ * 픽셀·레트로 (2026-12-10 민서 "AI 티 나는데 변경해줘" → 픽셀·레트로 방향).
+ * 제목·단추·배지·머리말에는 픽셀 글꼴 Galmuri11(SIL OFL 1.1, assets/fonts/Galmuri-OFL.txt), 긴 본문은 읽기 쉽게 시스템 고딕 그대로.
+ * 모서리는 각지게(둥근 모서리 없음, 사진·프로필 원만 둥글게), 그림자는 번지지 않는 각진 그림자.
+ */
+@font-face {
+  font-family: 'Galmuri11';
+  src: url('../assets/fonts/Galmuri11.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Galmuri11';
+  src: url('../assets/fonts/Galmuri11-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
+  --font-pixel:
+    'Galmuri11', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   /* 본문 최대 폭. 005 홈이 이미 이 이름을 쓴다. */
   --page-max-width: 78rem;
   /* 머리말 높이: 단추가 위아래로 꽉 차 보여서 56px → 64px (2026-10-16 민서 "헤더 늘려줘") */
@@ -69,12 +90,55 @@ video {
   max-width: 100%;
 }
 
+/* 제목·단추·배지는 픽셀 글꼴. :where라 화면 규칙이 글꼴을 정하면 그쪽이 이긴다 */
+:where(
+  h1,
+  h2,
+  h3,
+  h4,
+  button,
+  .btn,
+  legend,
+  label,
+  th,
+  .site-header,
+  .post-card-badge,
+  .manage-badge,
+  .visibility-badge
+) {
+  font-family: var(--font-pixel);
+}
+
+/* 글쓴이가 쓴 본문 속 제목은 긴 글 읽기에 맞게 본문 글꼴 그대로 */
+:where(.post-detail-content, .post-content, .site-news-item)
+  :where(h1, h2, h3, h4, h5, h6, label, th) {
+  font-family: inherit;
+}
+
+/* 픽셀 글꼴은 굵기를 흉내 내면 글자가 뭉개져서 굵게 쓰는 곳도 제 굵기(Bold)로만 */
+:where(h1, h2, h3, h4) {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* 이모지 대신 쓰는 픽셀 아이콘 (components/PixelIcon) — 글자 줄에 맞춰 살짝 내린다 */
+.pixel-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.125em;
+}
+
 button,
 input,
 select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+/* 단추는 위 font: inherit 다음에 픽셀 글꼴로 (2026-12-10 픽셀·레트로) */
+button {
+  font-family: var(--font-pixel);
 }
 
 /* 입력칸 테두리는 알아봐야 하는 테두리라 3:1을 넘는 --color-text-muted (016 research R2).
@@ -117,9 +181,10 @@ button:disabled {
   gap: 0.35rem;
   min-height: 2.25rem;
   padding: 0.35rem 0.9rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 0;
   background: var(--color-hover);
+  box-shadow: 2px 2px 0 var(--color-pixel-shadow);
   color: var(--color-text);
   font-size: 0.9375rem;
   font-weight: 500;
@@ -129,7 +194,13 @@ button:disabled {
 }
 
 :where(button:not([class]), .btn):hover:not(:disabled) {
-  border-color: var(--color-text-muted);
+  border-color: var(--color-text);
+}
+
+/* 누르면 그림자만큼 내려앉는다 (옛 게임 단추처럼) */
+:where(button:not([class]), .btn):active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(2px, 2px);
 }
 
 :where(button:not([class]), .btn:not(.btn-primary)):disabled {
@@ -137,15 +208,17 @@ button:disabled {
 }
 
 .btn-primary {
-  border-color: var(--color-brand-fill);
+  border-color: var(--color-brand-shadow);
   background: var(--color-brand-fill);
   color: var(--color-on-fill);
   font-weight: 700;
+  box-shadow: 2px 2px 0 var(--color-brand-shadow);
 }
 
 :where(.btn-ghost) {
   border-color: transparent;
   background: none;
+  box-shadow: none;
 }
 
 :where(.btn-ghost):hover:not(:disabled) {
@@ -156,7 +229,7 @@ button:disabled {
 :where(select:not([class])) {
   min-height: 2.25rem;
   padding: 0.25rem 1.75rem 0.25rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: 0;
   /* 브라우저 기본 화살표는 오른쪽 테두리에 붙어 글자가 한쪽으로 쏠려 보여서(2026-10-12 민서) 직접 그린 ⌄로 바꾼다.
    * 글자색(currentColor)을 따르므로 다크에서도 맞다. 바탕색은 위 입력 칸 규칙 그대로(background-image만 쓴다). */
   appearance: none;
@@ -176,7 +249,7 @@ button:disabled {
   select,
   input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'])
 ) {
-  border-radius: 0.5rem;
+  border-radius: 0;
 }
 
 :where(
@@ -196,7 +269,7 @@ button:disabled {
   margin: 0;
   padding: 0.75rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: 0;
 }
 
 :where(legend) {

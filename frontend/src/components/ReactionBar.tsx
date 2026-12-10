@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { formatCount } from './formatCount';
+import PixelIcon from './PixelIcon';
 
 /**
  * 태그 아래 반응 줄 (005 T039, FR-033, 31 W-8).
@@ -48,7 +49,7 @@ export default function ReactionBar({
     >
       {likeButton ?? (
         <span data-testid="like-count" aria-label={`좋아요 ${likeCount}`}>
-          ♥ {formatCount(likeCount)}
+          <PixelIcon name="heart" /> {formatCount(likeCount)}
         </span>
       )}
       <span

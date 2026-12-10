@@ -3,6 +3,7 @@ import type { ManagePostItem } from '../../api/managePosts';
 import VisibilityBadge from '../visibility/VisibilityBadge';
 import RowError from './RowError';
 import { formatPublished } from './format';
+import PixelIcon from '../../components/PixelIcon';
 
 export interface PublishedRowProps {
   row: ManagePostItem;
@@ -40,7 +41,7 @@ export default function PublishedRow({
           <VisibilityBadge visibility={row.visibility} compact />
           {row.pinned ? (
             <span className="manage-badge manage-badge-pinned">
-              <span aria-hidden="true">📌</span> 고정
+              <PixelIcon name="pin" /> 고정
             </span>
           ) : null}
           {handle ? (
