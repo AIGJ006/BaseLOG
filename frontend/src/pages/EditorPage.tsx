@@ -88,9 +88,7 @@ export function NewPostPage() {
   }, [loading, me, navigate]);
 
   return (
-    <main className="editor-page">
-      {error ? <p role="alert">{error}</p> : <p>새 글을 준비하고 있어요…</p>}
-    </main>
+    <main className="editor-page">{error ? <p role="alert">{error}</p> : <p>불러오는 중…</p>}</main>
   );
 }
 
@@ -551,7 +549,7 @@ export default function EditorPage() {
   if (!opened) {
     return (
       <main className="editor-page">
-        <p>글을 불러오고 있어요…</p>
+        <p>불러오는 중…</p>
       </main>
     );
   }

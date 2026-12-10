@@ -92,7 +92,7 @@ describe('TrendingList', () => {
 
     await waitFor(() => expect(screen.getAllByTestId('post-card')).toHaveLength(3));
     expect(screen.queryByRole('button', { name: '더 보기' })).not.toBeInTheDocument();
-    expect(screen.getByText('모든 글을 다 봤어요')).toBeInTheDocument();
+    expect(screen.getByText('마지막 글이에요')).toBeInTheDocument();
   });
 
   it('[더 보기]가 410이면 "순위가 새로 바뀌었어요" 후 처음부터 다시 부른다', async () => {

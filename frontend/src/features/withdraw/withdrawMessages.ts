@@ -48,4 +48,4 @@ export const RESTORE_EXPIRED_LINE = '계정 정보는 곧 정리돼요. 같은 �
 export const RESTORE_SUBMIT = '복구하기';
 export const RESTORE_SUBMITTING = '복구하는 중…';
 export const LOGOUT = '로그아웃';
-export const RESTORED_TOAST = '다시 오신 걸 환영해요';
+export const RESTORED_TOAST = '계정을 복구했어요';

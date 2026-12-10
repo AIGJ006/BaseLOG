@@ -149,7 +149,7 @@ test.describe('좋아요·조회수 (009)', () => {
     await likeButton(anonymous.page).click();
     const notice = anonymous.page
       .getByRole('status')
-      .filter({ hasText: '로그인하고 좋아요를 눌러 보세요' });
+      .filter({ hasText: '로그인하면 좋아요를 누를 수 있어요' });
     await expect(notice).toBeVisible();
     const loginLink = notice.getByRole('link', { name: '로그인' });
     await expect(loginLink).toHaveAttribute(

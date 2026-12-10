@@ -18,7 +18,7 @@ const RESTORE_ALLOWED_PATHS = [
  * 탈퇴 유예 가드 (015 T039, FR-017, 42 P-12). 로그인 세션이 `status = WITHDRAWN`이면 허용 경로 밖 화면을
  * `/account/restore`로 `replace` 이동한다. 서버도 허용 목록 밖 API를 403 `ACCOUNT_WITHDRAWN`으로 막는다.
  *
- * 복구 화면이 `state.restored`로 홈에 보내면 "다시 오신 걸 환영해요"를 띄운다 — 이 가드는 모든 경로를 감싸므로 화면이 바뀌어도
+ * 복구 화면이 `state.restored`로 홈에 보내면 "계정을 복구했어요"를 띄운다 — 이 가드는 모든 경로를 감싸므로 화면이 바뀌어도
  * 알림이 남는다.
  */
 export function RestoreGate({ children }: { children: ReactNode }) {

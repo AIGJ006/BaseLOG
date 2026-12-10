@@ -116,7 +116,7 @@ test.describe('사진 붙여넣기 업로드', () => {
     await expect(page.getByText('업로드 대기 사진 1장')).toBeVisible();
     const preview = page.getByTestId('preview-html').locator('img');
     await expect(preview).toHaveAttribute('src', /^blob:/, { timeout: 10_000 });
-    await expect(page.getByRole('status')).toHaveText(/^✓ 저장됨 \d{2}:\d{2}$/, {
+    await expect(page.getByRole('status')).toHaveText(/^저장됨 \d{2}:\d{2}$/, {
       timeout: 10_000,
     });
 
@@ -129,7 +129,7 @@ test.describe('사진 붙여넣기 업로드', () => {
     await page.evaluate(() => window.dispatchEvent(new Event('online')));
     await expect(textarea).toHaveValue(IMAGE_MD, { timeout: 30_000 });
     await expect(page.getByText('업로드 대기 사진 1장')).toHaveCount(0);
-    await expect(page.getByRole('status')).toHaveText(/^✓ 저장됨 \d{2}:\d{2}$/, {
+    await expect(page.getByRole('status')).toHaveText(/^저장됨 \d{2}:\d{2}$/, {
       timeout: 15_000,
     });
 

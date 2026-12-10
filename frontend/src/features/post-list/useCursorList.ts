@@ -7,7 +7,7 @@ import * as listRestore from './listRestore';
  *
  * - 첫 요청은 커서 없이, [더 보기]는 마지막 응답의 `nextCursor`를 그대로 보낸다(값을 해석하지 않는다).
  * - 이어 붙일 때 이미 있는 글 번호는 건너뛴다(보는 도중 발행·삭제가 있어도 중복 없음).
- * - `nextCursor`가 null이면 `done` — 버튼을 없애고 "모든 글을 다 봤어요".
+ * - `nextCursor`가 null이면 `done` — 버튼을 없애고 "마지막 글이에요".
  * - 실패하면 `status: 'error'`로 두고 커서를 그대로 유지해 `retry()`가 같은 위치를 다시 요청한다.
  *   첫 목록 실패(`initialError`)와 [더 보기] 실패를 구분한다.
  * - `load` 함수가 바뀌면(예: 블로그 주소가 바뀌면) 처음부터 다시 받는다.

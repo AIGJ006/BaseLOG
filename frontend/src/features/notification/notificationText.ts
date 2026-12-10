@@ -98,7 +98,7 @@ export function notificationSegments(item: NotificationItem): TextSegment[] {
         {
           text:
             item.report?.result === 'ACTION_TAKEN'
-              ? '신고하신 내용을 검토해 조치했어요. 알려 주셔서 고마워요'
+              ? '신고하신 내용을 검토해 조치했어요'
               : '신고하신 내용을 검토했지만 운영 정책 위반은 아니었어요',
         },
       ];

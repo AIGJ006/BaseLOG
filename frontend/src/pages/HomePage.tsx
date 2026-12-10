@@ -11,7 +11,7 @@ import HomeSidebar from '../components/HomeSidebar';
 import '../features/search/search.css';
 
 /** 공개 글이 하나도 없을 때 (FR-017). */
-export const EMPTY_HOME_TEXT = '아직 올라온 글이 없어요. 첫 글의 주인공이 되어 보세요';
+export const EMPTY_HOME_TEXT = '아직 올라온 글이 없어요';
 export { INITIAL_LOAD_FAILED_TEXT };
 
 /** 홈 목록의 복원 저장소 키 (FR-018). */
