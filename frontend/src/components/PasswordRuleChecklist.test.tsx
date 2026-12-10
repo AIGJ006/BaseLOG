@@ -6,8 +6,15 @@ function items() {
   return within(screen.getByRole('list', { name: '비밀번호 규칙' })).getAllByRole('listitem');
 }
 
+/** 규칙별 아이콘: 충족 ✓(check), 아직 ✗(x) */
 function marks() {
-  return items().map((item) => (item.textContent ?? '').trim().charAt(0));
+  return items().map((item) =>
+    item.querySelector("[data-icon='check']")
+      ? '✓'
+      : item.querySelector("[data-icon='x']")
+        ? '✗'
+        : '',
+  );
 }
 
 describe('PasswordRuleChecklist', () => {

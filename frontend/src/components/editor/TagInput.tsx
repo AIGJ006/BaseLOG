@@ -11,6 +11,7 @@ import { normalizeTag } from '../../features/tag/normalizeTag';
 import { tagMessage } from '../../features/tag/tagMessages';
 import { useTagSuggest, type SuggestLoader } from '../../features/tag/useTagSuggest';
 import '../../features/tag/tag.css';
+import LineIcon from '../LineIcon';
 
 /**
  * 등록 설정 창의 태그 입력 (008 T024, research R12, FR-020).
@@ -22,7 +23,7 @@ import '../../features/tag/tag.css';
  * - "2 / 10"은 입력칸의 `aria-describedby`. 최대 개수면 입력을 막는다.
  * - 자동완성(US3): 입력이 0.3초 멈추고 한글 조합 중이 아닐 때 후보를 `role="listbox"`로 띄운다(`useTagSuggest`). ↑↓로 고르고
  *   Enter로 넣으며 Esc로 닫는다. 아무것도 고르지 않은 Enter는 입력값을 그대로 새 태그로 넣는다. 이미 붙인 태그는 후보에서 뺀다.
- * - 금칙어는 화면이 모른다 — 서버 400의 `tags[i]`가 i번째 칩을 오류 칩(테두리 + "⚠" + 문구)으로 만든다. 칩 순서 = 보낸 순서라
+ * - 금칙어는 화면이 모른다 — 서버 400의 `tags[i]`가 i번째 칩을 오류 칩(테두리 + 경고 아이콘 + 문구)으로 만든다. 칩 순서 = 보낸 순서라
  *   번호가 맞는다. 색만으로 오류를 구분하지 않는다.
  */
 export interface TagInputProps {
@@ -269,8 +270,7 @@ export default function TagInput({
               </button>
               {error ? (
                 <span className="tag-input__chip-error">
-                  <span aria-hidden="true">⚠ </span>
-                  {tagMessage(error.code, error.message)}
+                  <LineIcon name="warning" /> {tagMessage(error.code, error.message)}
                 </span>
               ) : null}
             </li>

@@ -4,6 +4,7 @@ import { useFriendship } from '../features/friends/useFriendship';
 import { useSession } from '../features/auth/useSession';
 import { useConfirm } from './useConfirm';
 import '../features/friends/friends.css';
+import LineIcon from './LineIcon';
 
 const UNFRIEND_CONFIRM = {
   title: '친구를 끊을까요?',
@@ -119,8 +120,7 @@ export default function FriendButton({ handle, onChange }: FriendButtonProps) {
             }
           }}
         >
-          친구
-          <span aria-hidden="true">{' ✓'}</span>
+          친구 <LineIcon name="check" />
         </button>
       );
       break;

@@ -33,7 +33,7 @@ export const ADMIN_STATUS_LABELS: Record<InquiryStatus, string> = {
 };
 
 export const INQUIRY_TEXT = {
-  lead: '불편한 점이나 궁금한 점을 알려 주세요. 관리자가 답하면 🔔 알림으로 알려 드려요.',
+  lead: '불편한 점이나 궁금한 점을 알려 주세요. 관리자가 답하면 알림으로 알려 드려요.',
   postReportHint: '글·댓글 신고는 각 글·댓글의 [신고] 버튼을 쓰면 더 빨라요.',
   categoryLabel: '종류',
   contentLabel: '내용',

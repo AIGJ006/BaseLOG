@@ -95,7 +95,7 @@ describe('FriendButton (FR-054~056)', () => {
     withStatus('FRIENDS');
     renderButton();
     const button = await screen.findByRole('button', { name: '친구 끊기' });
-    expect(button).toHaveTextContent('친구 ✓');
+    expect(button).toHaveTextContent('친구');
     expect(button).toHaveClass('btn-ghost');
   });
 

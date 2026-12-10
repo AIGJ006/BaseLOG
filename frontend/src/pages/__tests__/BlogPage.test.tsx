@@ -417,7 +417,7 @@ describe('BlogPage 태그 필터', () => {
 
       await userEvent.click(await screen.findByRole('button', { name: '수락' }));
 
-      expect(await screen.findByRole('button', { name: '친구 끊기' })).toHaveTextContent('친구 ✓');
+      expect(await screen.findByRole('button', { name: '친구 끊기' })).toHaveTextContent('친구');
       expect(screen.getByTestId('blog-counts')).not.toHaveTextContent('친구');
       expect(requestsTo(fetchMock, 'PUT', '/api/members/kim755030/friend')).toHaveLength(1);
     });

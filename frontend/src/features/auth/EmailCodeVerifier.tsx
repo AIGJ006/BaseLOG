@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ApiError, type FieldError } from '../../api/client';
 import { sendSignupCode, verifySignupCode, type SignupCodeVerification } from '../../api/auth';
 import { formatWait } from './fieldErrors';
+import LineIcon from '../../components/LineIcon';
 
 const CODE_MINUTES = 10;
 
@@ -176,7 +177,7 @@ export default function EmailCodeVerifier({
 
       {verified ? (
         <p id={statusId} className="email-code-done">
-          ✓ 이메일을 확인했어요
+          <LineIcon name="check" /> 이메일을 확인했어요
         </p>
       ) : (
         message && (
