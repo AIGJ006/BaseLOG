@@ -1,4 +1,4 @@
-/* 공통 꼬리말 (SiteFooter): GitHub · 이용약관 */
+/* 공통 꼬리말 (SiteFooter): 왼쪽 저작권, 오른쪽 공지·업데이트 소식·GitHub·이용약관 */
 .site-footer {
   margin-top: 3rem;
   border-top: 1px solid var(--color-border);
@@ -7,8 +7,9 @@
 .site-footer-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   width: 100%;
   max-width: var(--page-max-width, 72rem);
   margin: 0 auto;
@@ -33,6 +34,14 @@
   color: var(--color-text);
 }
 
-.site-footer-dot {
+.site-footer-copy {
   color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.site-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
 }
