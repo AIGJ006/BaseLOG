@@ -194,7 +194,7 @@ describe('PublishDialog', () => {
     const chip = error.closest('li')!;
     expect(chip).toHaveTextContent('#nope');
     expect(chip).toHaveAttribute('aria-invalid', 'true');
-    expect(chip).toHaveTextContent('⚠');
+    expect(chip.querySelector("[data-icon='warning']")).not.toBeNull();
     expect(screen.getByText('#spring').closest('li')).not.toHaveAttribute('aria-invalid');
     expect(screen.getByText('#jpa').closest('li')).not.toHaveAttribute('aria-invalid');
   });

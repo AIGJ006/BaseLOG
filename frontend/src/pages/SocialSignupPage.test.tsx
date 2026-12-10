@@ -142,7 +142,7 @@ describe('SocialSignupPage', () => {
     await user.click(screen.getByRole('button', { name: '인증 코드 받기' }));
     await user.type(await screen.findByLabelText('인증 코드'), '654321');
     await user.click(screen.getByRole('button', { name: '확인' }));
-    await screen.findByText('✓ 이메일을 확인했어요');
+    await screen.findByText('이메일을 확인했어요');
     await user.click(screen.getByLabelText(/이용약관/));
     await user.click(screen.getByLabelText(/개인정보 처리방침/));
     await user.click(screen.getByRole('button', { name: '가입 완료' }));

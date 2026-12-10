@@ -45,6 +45,15 @@ const ICONS = {
       <path d="M14 7l3 3" />
     </>
   ),
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  x: <path d="M6 6l12 12M18 6L6 18" />,
+  warning: (
+    <>
+      <path d="M12 4L2.5 20h19z" />
+      <path d="M12 10v4.5" />
+      <circle cx="12" cy="17.3" r="0.9" fill="currentColor" stroke="none" />
+    </>
+  ),
   comment: <path d="M4 5h16v11H10l-6 4z" />,
   clip: (
     <path d="M16 7l-7.5 7.5a2 2 0 0 0 2.8 2.8L19 9.6a4 4 0 0 0-5.6-5.6L5.6 11.8a6 6 0 0 0 8.5 8.5L20 14.4" />

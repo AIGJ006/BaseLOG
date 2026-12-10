@@ -280,7 +280,7 @@ describe('PostDetailPage — 작성자', () => {
 
       const card = await screen.findByTestId('author-card');
       expect(await within(card).findByRole('button', { name: '친구 끊기' })).toHaveTextContent(
-        '친구 ✓',
+        '친구',
       );
     });
 
