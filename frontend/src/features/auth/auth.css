@@ -28,7 +28,7 @@
 
 .auth-form fieldset.field {
   border: 1px solid currentColor;
-  border-radius: 0.625rem;
+  border-radius: 2px;
   padding: 0.75rem;
 }
 
@@ -39,7 +39,7 @@
   max-width: 100%;
   min-height: 3rem;
   padding: 0.625rem 0.875rem;
-  border-radius: 0.625rem;
+  border-radius: 2px;
   font: inherit;
 }
 
@@ -154,7 +154,7 @@ button.primary:disabled {
   padding: 0 0.75rem;
   border: 1px solid var(--color-text-muted);
   border-right: 0;
-  border-radius: 0.625rem 0 0 0.625rem;
+  border-radius: 2px 0 0 2px;
   background: var(--color-hover);
   color: var(--color-text-muted);
   font-family: monospace;
@@ -164,12 +164,12 @@ button.primary:disabled {
 .auth-form .handle-input input {
   flex: 1 1 auto;
   min-width: 0;
-  border-radius: 0 0.625rem 0.625rem 0;
+  border-radius: 0 2px 2px 0;
 }
 
 .notice {
   border: 1px solid currentColor;
-  border-radius: 0.625rem;
+  border-radius: 2px;
   padding: 0.75rem;
   margin-bottom: 1rem;
 }

@@ -36,7 +36,7 @@
   max-width: 100%;
   padding: 0.3rem 0.75rem 0.3rem 2.25rem;
   border: 1px solid var(--color-input-border);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--color-input-bg);
   color: var(--color-text);
   font: inherit;
@@ -64,7 +64,7 @@
   padding: 0.4rem 0.75rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
+  border-radius: 2px;
   color: var(--color-text);
   font-size: 0.875rem;
 }
@@ -82,7 +82,7 @@
   min-width: 0;
   padding: 0.6rem 0.75rem 0.6rem 2.5rem;
   border: 1px solid var(--color-input-border);
-  border-radius: 0.5rem;
+  border-radius: 2px;
   background: var(--color-input-bg);
   color: var(--color-text);
   font: inherit;

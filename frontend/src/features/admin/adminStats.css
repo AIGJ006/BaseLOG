@@ -42,7 +42,7 @@
   gap: 0.25rem;
   padding: 0.875rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: 2px;
   background: var(--color-surface);
 }
 
@@ -93,7 +93,7 @@
   margin: 0.75rem 0 0;
   padding: 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: 2px;
   background: var(--color-surface);
 }
 
@@ -136,7 +136,7 @@
   min-width: 0;
   padding: 0;
   border: 0;
-  border-radius: 4px 4px 0 0;
+  border-radius: 2px 2px 0 0;
   background: transparent;
   cursor: pointer;
 }
@@ -149,7 +149,7 @@
 .stats-bar {
   display: block;
   width: 100%;
-  border-radius: 4px 4px 0 0;
+  border-radius: 2px 2px 0 0;
   background: var(--color-brand);
   opacity: 0.75;
 }

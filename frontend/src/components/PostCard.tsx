@@ -70,7 +70,7 @@ export default function PostCard({
         boxSizing: 'border-box',
         minWidth: 0,
         border: '1px solid var(--color-border)',
-        borderRadius: 'var(--card-radius, 0.875rem)',
+        borderRadius: '2px',
         background: 'var(--color-surface)',
         overflow: 'hidden',
       }}

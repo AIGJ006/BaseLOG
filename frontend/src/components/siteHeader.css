@@ -148,7 +148,7 @@
   list-style: none;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
+  border-radius: 2px;
   box-shadow: 0 4px 16px var(--color-shadow);
 }
 
@@ -181,7 +181,7 @@
   padding: 0.5rem 0.75rem;
   background: var(--color-surface);
   border: 1px solid var(--color-danger);
-  border-radius: 0.5rem;
+  border-radius: 2px;
   color: var(--color-danger);
   font-size: 0.875rem;
 }

@@ -76,7 +76,7 @@ export default function AuthorStatusBanner({
         gap: '0.5rem',
         margin: '0 0 1rem',
         padding: '0.75rem 1rem',
-        borderRadius: '0.5rem',
+        borderRadius: '2px',
         background: 'var(--color-notice-bg)',
         fontSize: '0.875rem',
       }}
@@ -89,7 +89,7 @@ export default function AuthorStatusBanner({
               display: 'inline-block',
               marginRight: '0.5rem',
               padding: '0 0.375rem',
-              borderRadius: '0.25rem',
+              borderRadius: '2px',
               background: 'var(--thumb-empty)',
             }}
           >

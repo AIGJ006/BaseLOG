@@ -156,7 +156,7 @@ button:disabled {
 :where(select:not([class])) {
   min-height: 2.25rem;
   padding: 0.25rem 1.75rem 0.25rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: 2px;
   /* 브라우저 기본 화살표는 오른쪽 테두리에 붙어 글자가 한쪽으로 쏠려 보여서(2026-10-12 민서) 직접 그린 ⌄로 바꾼다.
    * 글자색(currentColor)을 따르므로 다크에서도 맞다. 바탕색은 위 입력 칸 규칙 그대로(background-image만 쓴다). */
   appearance: none;
@@ -176,7 +176,7 @@ button:disabled {
   select,
   input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'])
 ) {
-  border-radius: 0.5rem;
+  border-radius: 2px;
 }
 
 :where(
@@ -196,7 +196,7 @@ button:disabled {
   margin: 0;
   padding: 0.75rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
+  border-radius: 2px;
 }
 
 :where(legend) {
