@@ -7,7 +7,7 @@ import { noticeText, type LikeNotice } from '../features/like/likeMessages';
 import { useLikeToggle } from '../features/like/useLikeToggle';
 import '../features/like/like.css';
 import { formatCount } from './formatCount';
-import PixelIcon from './PixelIcon';
+import LineIcon from './LineIcon';
 
 export interface LikeButtonProps {
   postId: number;
@@ -45,7 +45,7 @@ export default function LikeButton({
     return (
       <span className="like-button like-button--static" aria-label={`좋아요 ${initialCount}`}>
         <span className="like-button__icon" aria-hidden="true">
-          <PixelIcon name="heart" />
+          <LineIcon name="heart" />
         </span>
         <span data-testid="like-count">{formatCount(initialCount)}</span>
       </span>
@@ -78,7 +78,7 @@ export default function LikeButton({
         onClick={onClick}
       >
         <span className="like-button__icon" aria-hidden="true">
-          <PixelIcon name={like.liked ? 'heart' : 'heartOutline'} />
+          <LineIcon name={like.liked ? 'heart' : 'heartOutline'} />
         </span>
         <span data-testid="like-count">{formatCount(like.count)}</span>
       </button>

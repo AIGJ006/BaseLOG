@@ -53,9 +53,6 @@
   /* 화면 다듬기: 단추 면·마우스 올림 면(본문색 4.5:1), 브랜드 옅은 면(브랜드색 글자 4.5:1, 빈 썸네일·태그) */
   --color-hover: #f1f3f5;
   --color-brand-soft: #ebfbee;
-  /* 픽셀·레트로 (2026-12-10): 번지지 않는 각진 그림자, 강조 단추 아래 진한 초록 그림자 (그림 전용, 글자 대비 대상 아님) */
-  --color-pixel-shadow: #adb5bd;
-  --color-brand-shadow: #1b4d23;
 
   /* 021 둥지 꾸미기: 그림 칸 배경·풀밭 (그림 전용, 글자 대비 대상 아님) */
   --nest-bg-basic: #d0ebff;
@@ -126,8 +123,6 @@
   --color-nav-active-bg: #2b2f33;
   --color-hover: #2a2d31;
   --color-brand-soft: #1b3324;
-  --color-pixel-shadow: #000000;
-  --color-brand-shadow: #0d2412;
 
   /* 021 둥지 꾸미기 */
   --nest-bg-basic: #1c3550;

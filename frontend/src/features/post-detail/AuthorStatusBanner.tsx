@@ -6,7 +6,7 @@ import type { PostAuthorView, PostDetail } from '../../api/types/reading';
 import ConfirmDialog from '../../components/editor/ConfirmDialog';
 import HiddenReasonText from '../moderation/HiddenReasonText';
 import { formatDateTime } from '../time/dateFormat';
-import PixelIcon from '../../components/PixelIcon';
+import LineIcon from '../../components/LineIcon';
 
 /** 비공개 글 안내 (FR-039, 40 §2-1). */
 export const PRIVATE_NOTICE = '나만 볼 수 있는 글이에요';
@@ -76,7 +76,7 @@ export default function AuthorStatusBanner({
         gap: '0.5rem',
         margin: '0 0 1rem',
         padding: '0.75rem 1rem',
-        borderRadius: 0,
+        borderRadius: '0.5rem',
         background: 'var(--color-notice-bg)',
         fontSize: '0.875rem',
       }}
@@ -89,11 +89,11 @@ export default function AuthorStatusBanner({
               display: 'inline-block',
               marginRight: '0.5rem',
               padding: '0 0.375rem',
-              borderRadius: 0,
+              borderRadius: '0.25rem',
               background: 'var(--thumb-empty)',
             }}
           >
-            <PixelIcon name={isFriends ? 'friends' : 'lock'} /> {isFriends ? '친구 공개' : '비공개'}
+            <LineIcon name={isFriends ? 'friends' : 'lock'} /> {isFriends ? '친구 공개' : '비공개'}
           </span>
           {isFriends ? FRIENDS_NOTICE : PRIVATE_NOTICE}
         </p>

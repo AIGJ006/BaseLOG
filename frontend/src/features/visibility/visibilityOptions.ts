@@ -5,7 +5,7 @@
  * 선택지는 `PUBLIC`·`FRIENDS`·`PRIVATE` 셋이다. `FRIENDS`(친구 공개)는 팀 공통 규격의 선택 구현이었고 2026-10-13에 켰다.
  */
 import type { Visibility } from '../../api/posts';
-import type { PixelIconName } from '../../components/PixelIcon';
+import type { LineIconName } from '../../components/LineIcon';
 
 /** 배지·선택지에 쓰는 값 (공통 값 + 선택 구현 `FRIENDS`) — `api/posts.ts`의 `Visibility`와 같다. */
 export type VisibilityValue = Visibility;
@@ -14,8 +14,8 @@ export interface VisibilityOption {
   value: VisibilityValue;
   /** 화면 글자 (FR-046) */
   label: string;
-  /** 픽셀 아이콘 이름 (화면 읽기 프로그램은 읽지 않음) */
-  icon: PixelIconName;
+  /** 선 아이콘 이름 (화면 읽기 프로그램은 읽지 않음) */
+  icon: LineIconName;
   /** 그림 글자만 보일 때 화면 읽기 프로그램이 읽을 짧은 글자 (006 FR-008 "공개"/"비공개") */
   shortLabel: string;
 }

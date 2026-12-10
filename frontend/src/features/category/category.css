@@ -33,7 +33,7 @@
 .category-card {
   box-sizing: border-box;
   border: 1px solid var(--color-border);
-  border-radius: 0;
+  border-radius: 0.875rem;
   background: var(--color-surface);
 }
 
@@ -137,7 +137,7 @@
 
 .category-row__count {
   padding: 0.1rem 0.55rem;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--color-brand-soft);
   color: var(--color-brand);
   font-size: 0.75rem;

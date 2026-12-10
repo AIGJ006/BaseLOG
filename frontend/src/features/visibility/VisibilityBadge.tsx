@@ -1,6 +1,6 @@
 import { VISIBILITY_OPTIONS, type VisibilityValue } from './visibilityOptions';
 import './visibility.css';
-import PixelIcon from '../../components/PixelIcon';
+import LineIcon from '../../components/LineIcon';
 
 export interface VisibilityBadgeProps {
   visibility: VisibilityValue;
@@ -18,7 +18,7 @@ export default function VisibilityBadge({ visibility, compact = false }: Visibil
   const option = VISIBILITY_OPTIONS[visibility];
   return (
     <span className="visibility-badge" data-visibility={visibility}>
-      <PixelIcon name={option.icon} />
+      <LineIcon name={option.icon} />
       {compact ? (
         <span className="sr-only">{option.shortLabel}</span>
       ) : (

@@ -2,7 +2,7 @@ import type { Attachment } from '../../api/attachments';
 import { formatFileSize } from './fileSize';
 import { ATTACHMENT_MAX_PER_POST } from '../../api/attachments';
 import './attachment.css';
-import PixelIcon from '../../components/PixelIcon';
+import LineIcon from '../../components/LineIcon';
 
 interface Props {
   items: Attachment[];
@@ -47,7 +47,7 @@ export default function AttachmentEditorList({
           {items.map((a) => (
             <li key={a.id} className="attachment-list__item">
               <span className="attachment-list__icon" aria-hidden="true">
-                <PixelIcon name="clip" />
+                <LineIcon name="clip" />
               </span>
               <span className="attachment-list__name">{a.name}</span>
               <span className="attachment-list__size">{formatFileSize(a.size)}</span>

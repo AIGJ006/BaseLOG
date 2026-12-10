@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import VisibilityBadge from './VisibilityBadge';
 
-/** 공개 범위 배지 (004 T037, FR-046): 픽셀 아이콘(지구·친구·자물쇠) + 전체 공개 / 친구 공개 / 나만 보기. */
+/** 공개 범위 배지 (004 T037, FR-046): 선 아이콘(지구·친구·자물쇠) + 전체 공개 / 친구 공개 / 나만 보기. */
 describe('VisibilityBadge', () => {
   it.each([
     ['PUBLIC', 'globe', '전체 공개'],

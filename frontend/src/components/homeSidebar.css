@@ -28,7 +28,7 @@
 .home-sidebar-box {
   padding: 1.125rem 1.25rem;
   border: 1px solid var(--color-border);
-  border-radius: 0;
+  border-radius: 0.875rem;
   background: var(--color-surface);
 }
 
@@ -50,7 +50,7 @@
 .home-sidebar-tags a {
   display: inline-block;
   padding: 0.2rem 0.65rem;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--color-brand-soft);
   color: var(--color-brand);
   font-size: 0.8125rem;
@@ -108,7 +108,7 @@
   margin-top: 0.875rem;
   padding: 0;
   border: 1px solid var(--color-border);
-  border-radius: 0;
+  border-radius: 2px;
   background: var(--color-surface);
   color: var(--color-text);
   font-size: 1.125rem;
@@ -187,7 +187,7 @@
   flex: 0 0 auto;
   width: 3.5rem;
   height: 3.5rem;
-  border-radius: 0;
+  border-radius: 0.5rem;
   overflow: hidden;
   background: var(--thumb-empty);
 }
