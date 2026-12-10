@@ -27,7 +27,7 @@ export default function AuthorCard({ author, isMe, friendButton = null }: Author
         alignItems: 'flex-start',
         margin: '2rem 0 0',
         padding: '1rem',
-        borderRadius: '0.5rem',
+        borderRadius: '2px',
         border: '1px solid var(--color-border)',
         background: 'var(--color-surface)',
       }}

@@ -2,8 +2,8 @@ import { useCallback } from 'react';
 import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import { listHomePosts } from '../api/posts';
 import LoadMoreButton, { INITIAL_LOAD_FAILED_TEXT } from '../components/LoadMoreButton';
-import PostCard from '../components/PostCard';
-import PostCardGrid from '../components/PostCardGrid';
+import PostRow from '../components/PostRow';
+import PostRowList from '../components/PostRowList';
 import { useSession } from '../features/auth/useSession';
 import { useCursorList } from '../features/post-list/useCursorList';
 import TrendingList from '../features/trending/TrendingList';
@@ -11,7 +11,7 @@ import HomeSidebar from '../components/HomeSidebar';
 import '../features/search/search.css';
 
 /** 공개 글이 하나도 없을 때 (FR-017). */
-export const EMPTY_HOME_TEXT = '아직 올라온 글이 없어요. 첫 글의 주인공이 되어 보세요';
+export const EMPTY_HOME_TEXT = '아직 올라온 글이 없어요';
 export { INITIAL_LOAD_FAILED_TEXT };
 
 /** 홈 목록의 복원 저장소 키 (FR-018). */
@@ -98,11 +98,11 @@ function LatestPosts() {
 
   return (
     <>
-      <PostCardGrid>
+      <PostRowList>
         {list.items.map((card) => (
-          <PostCard key={card.id} card={card} showAuthor />
+          <PostRow key={card.id} card={card} />
         ))}
-      </PostCardGrid>
+      </PostRowList>
       {list.initialError ? (
         <p role="status" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
           {INITIAL_LOAD_FAILED_TEXT}{' '}

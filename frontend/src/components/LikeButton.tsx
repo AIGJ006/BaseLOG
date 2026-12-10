@@ -7,6 +7,7 @@ import { noticeText, type LikeNotice } from '../features/like/likeMessages';
 import { useLikeToggle } from '../features/like/useLikeToggle';
 import '../features/like/like.css';
 import { formatCount } from './formatCount';
+import LineIcon from './LineIcon';
 
 export interface LikeButtonProps {
   postId: number;
@@ -24,7 +25,7 @@ export interface LikeButtonProps {
  * - 작성자 본인: 버튼 없이 ♥ + 수(관리자도 자기 글이면 작성자).
  * - 그 밖(비회원·인증 전 회원 포함, 01 H6): ♡/♥ 버튼 + 수. `aria-pressed`, 이름 "좋아요 (N)"/"좋아요 취소 (N)", 모양으로도 상태를
  *   구분하고 Enter·Space로 누른다(기본 `<button>`).
- * - 비회원이 누르면 "로그인하고 좋아요를 눌러 보세요 [로그인]"(`/login?returnTo={지금 주소}`), 인증 전이면 "이메일 인증 후 누를 수
+ * - 비회원이 누르면 "로그인하면 좋아요를 누를 수 있어요 [로그인]"(`/login?returnTo={지금 주소}`), 인증 전이면 "이메일 인증 후 누를 수
  *   있어요" + [인증 메일 다시 보내기]. 요청은 보내지 않고, 로그인 뒤 돌아와도 자동으로 누르지 않는다(FR-014).
  * - 안내는 `role="status"` 한 줄로 알린다.
  *
@@ -44,7 +45,7 @@ export default function LikeButton({
     return (
       <span className="like-button like-button--static" aria-label={`좋아요 ${initialCount}`}>
         <span className="like-button__icon" aria-hidden="true">
-          ♥
+          <LineIcon name="heart" />
         </span>
         <span data-testid="like-count">{formatCount(initialCount)}</span>
       </span>
@@ -77,7 +78,7 @@ export default function LikeButton({
         onClick={onClick}
       >
         <span className="like-button__icon" aria-hidden="true">
-          {like.liked ? '♥' : '♡'}
+          <LineIcon name={like.liked ? 'heart' : 'heartOutline'} />
         </span>
         <span data-testid="like-count">{formatCount(like.count)}</span>
       </button>

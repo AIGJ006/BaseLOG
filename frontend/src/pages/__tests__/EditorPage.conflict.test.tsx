@@ -91,7 +91,7 @@ describe('EditorPage 충돌', () => {
     expect(screen.getByLabelText('제목')).toHaveValue('내 제목');
     expect(within(dialog).getByTestId('diff-title')).toHaveTextContent('다른 탭 제목');
     expect(screen.getByRole('alert')).toHaveTextContent(
-      '⚠ 다른 탭이나 기기에서 이 글이 수정되었어요(14:03). 지금 내용은 이 기기에만 저장되고 있어요.',
+      '다른 탭이나 기기에서 이 글이 수정되었어요(14:03). 지금 내용은 이 기기에만 저장되고 있어요.',
     );
     expect(requestsTo(fetchMock, 'PUT', '/api/posts/42/autosave')).toHaveLength(0);
   });
@@ -145,7 +145,7 @@ describe('EditorPage 충돌', () => {
       title: '내 제목',
       contentMd: '내 본문',
     });
-    expect(screen.getByText('✓ 저장됨 14:03')).toBeInTheDocument();
+    expect(screen.getByText('저장됨 14:03')).toBeInTheDocument();
   });
 
   it('[임시저장]이 409면 바로 비교 창, [편집 중인 내용으로 저장]은 서버 버전으로 덮고 충돌을 푼다', async () => {
@@ -187,7 +187,7 @@ describe('EditorPage 충돌', () => {
       baseVersion: 5,
     });
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(screen.getByText('✓ 저장됨 14:05')).toBeInTheDocument();
+    expect(screen.getByText('저장됨 14:05')).toBeInTheDocument();
   });
 
   it('[새 임시글로 따로 저장] → 새 글로 이동', async () => {

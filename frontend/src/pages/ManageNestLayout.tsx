@@ -57,7 +57,6 @@ export default function ManageNestLayout() {
     <main className="manage-nest-page">
       <header className="manage-nest-head">
         <h1>내 둥지 관리</h1>
-        <p className="manage-nest-lead">글과 카테고리, 통계, 휴지통을 한곳에서 관리해요.</p>
       </header>
       <div className="manage-nest-layout">
         <nav className="manage-nest-nav" aria-label="내 둥지 관리">

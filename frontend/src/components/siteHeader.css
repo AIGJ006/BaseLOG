@@ -86,7 +86,7 @@
 .site-header-write {
   display: inline-block;
   padding: 0.3rem 0.85rem;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--color-brand-fill);
   color: var(--color-on-fill);
   font-weight: 600;
@@ -109,7 +109,7 @@
   max-width: 12rem;
   padding: 0.2rem 0.4rem;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 2px;
   background: transparent;
 }
 
@@ -148,7 +148,7 @@
   list-style: none;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
+  border-radius: 2px;
   box-shadow: 0 4px 16px var(--color-shadow);
 }
 
@@ -181,7 +181,7 @@
   padding: 0.5rem 0.75rem;
   background: var(--color-surface);
   border: 1px solid var(--color-danger);
-  border-radius: 0.5rem;
+  border-radius: 2px;
   color: var(--color-danger);
   font-size: 0.875rem;
 }

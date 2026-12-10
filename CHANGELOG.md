@@ -2,6 +2,9 @@
 
 자세한 내용은 사이트의 [업데이트 소식](https://baselog.java21.net/releases), [frontend/src/features/site-news/releases/](frontend/src/features/site-news/releases/), GitHub Releases에 있어요.
 
+## 1.5.6 (1.5.5 배포 이후 수정사항, 2026-12-11, PR #197~#203)
+홈 최신·트렌딩 한 줄 목록형, 글 카드 초록 띠·떠오름 효과 빼기, 배너 없는 둥지는 낮은 띠, 모서리 덜 둥글게·그림 문자 대신 선 아이콘, 꼬리말 왼쪽 저작권·오른쪽 링크, 소개 문장 삭제·빈 화면 문구 다듬기. → [v1.5.6.md](frontend/src/features/site-news/releases/v1.5.6.md)
+
 ## 1.5.5 (1.5.4 배포 이후 수정사항, 2026-11-25, PR #192)
 사진 없는 글은 초록 띠 글자 카드, PC 둥지 배너 낮추기·폰 둥지 태그 한 줄, 글 읽기 [수정]·[삭제]를 글쓴이 줄로·좋아요 단추 키우기, 머리말 [공지]·[업데이트 소식]은 꼬리말로·[관리]는 계정 메뉴로. → [v1.5.5.md](frontend/src/features/site-news/releases/v1.5.5.md)
 

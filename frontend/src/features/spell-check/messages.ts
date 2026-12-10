@@ -10,7 +10,7 @@ export const SPELL_MESSAGES = {
   aiNote: 'AI 제안이라 틀릴 수 있어요',
   remaining: (n: number) => `오늘 남은 검사 ${n}회`,
   tooShort: '검사할 내용이 없어요',
-  dailyLimit: '오늘 맞춤법 검사를 모두 썼어요. 내일 다시 써 보세요',
+  dailyLimit: '오늘 맞춤법 검사를 모두 썼어요. 내일 다시 쓸 수 있어요',
   retryLater: '지금은 검사할 수 없어요. 잠시 뒤 다시 시도해 주세요',
   notPublic: '비공개·친구 공개 글은 지금 검사할 수 없어요',
   consentChanged: '동의 문구가 바뀌었어요. 새로 고친 뒤 다시 시도해 주세요',

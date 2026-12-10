@@ -31,7 +31,7 @@ export const BANNER_SETTINGS_PATH = '/settings';
 
 /** 글이 없을 때 (FR-023). */
 export const EMPTY_BLOG_TEXT = '아직 공개한 글이 없어요';
-export const EMPTY_MY_BLOG_TEXT = '첫 글을 써 보세요';
+export const EMPTY_MY_BLOG_TEXT = '아직 쓴 글이 없어요';
 /** 태그 필터 결과가 없을 때 (008) */
 export const EMPTY_TAG_FILTER_TEXT = '이 태그로 공개한 글이 없어요';
 /** 카테고리 필터 결과가 없을 때 (017) */
@@ -296,7 +296,7 @@ export default function BlogPage({ headerSlot = null, sidebarSlot = null }: Blog
       {header === null ? (
         <div aria-busy="true" style={{ minHeight: '4rem' }} />
       ) : (
-        <div className="blog-hero">
+        <div className={header.bannerImageUrl ? 'blog-hero' : 'blog-hero blog-hero--plain'}>
           <NestVisitBeacon handle={header.handle} isMe={header.isMe} />
           <div
             className="blog-banner"

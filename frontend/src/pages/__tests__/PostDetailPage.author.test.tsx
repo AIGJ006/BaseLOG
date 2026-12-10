@@ -203,7 +203,7 @@ describe('PostDetailPage — 작성자', () => {
 
     renderDetail();
 
-    expect(await screen.findByTestId('private-badge')).toHaveTextContent('🔒 비공개');
+    expect(await screen.findByTestId('private-badge')).toHaveTextContent('비공개');
     expect(screen.getByText('나만 볼 수 있는 글이에요')).toBeInTheDocument();
     expect(screen.getByText('2026.09.30')).toBeInTheDocument();
   });
@@ -280,7 +280,7 @@ describe('PostDetailPage — 작성자', () => {
 
       const card = await screen.findByTestId('author-card');
       expect(await within(card).findByRole('button', { name: '친구 끊기' })).toHaveTextContent(
-        '친구 ✓',
+        '친구',
       );
     });
 

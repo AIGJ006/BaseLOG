@@ -268,16 +268,13 @@ test.describe('US3 다크에서도 읽힌다', () => {
       expect(style).toBe('none|normal|1');
     }
 
-    // US3 #5: 썸네일 없는 카드의 빈 영역 ≠ 카드 면
+    // US3 #5: 홈 한 줄 목록(2026-12-10)도 다크 글자색. 사진 없는 글은 빈 썸네일 칸 자체가 없다
     await page.goto('/');
     const card = page.getByTestId('post-card').first();
     await expect(card).toBeVisible();
-    const colors = await card.evaluate((el) => ({
-      card: getComputedStyle(el).backgroundColor,
-      thumb: getComputedStyle(el.querySelector('[data-testid="card-thumb"]')!).backgroundColor,
-    }));
-    expect(colors.card).toBe('rgb(30, 30, 30)');
-    expect(colors.thumb).not.toBe(colors.card);
+    expect(await card.getByTestId('card-title').evaluate((el) => getComputedStyle(el).color)).toBe(
+      'rgb(233, 236, 239)',
+    );
 
     // 에디터 입력칸 다크 면
     await page.goto('/write/new');

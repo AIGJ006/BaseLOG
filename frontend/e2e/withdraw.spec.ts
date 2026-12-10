@@ -236,7 +236,7 @@ test.describe('회원 탈퇴·복구 (015)', () => {
     await expect(page).toHaveURL(/\/account\/restore$/);
     await page.getByRole('button', { name: '복구하기' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByText('다시 오신 걸 환영해요')).toBeVisible();
+    await expect(page.getByText('계정을 복구했어요')).toBeVisible();
     const restored = await page.request.get('/api/me');
     expect(((await restored.json()) as { status: string }).status).toBe('ACTIVE');
     if (PG) {

@@ -192,7 +192,7 @@ describe('TagInput (008 US1)', () => {
     );
     const bad = screen.getByText('#bad-word').closest('li')!;
     expect(bad).toHaveAttribute('aria-invalid', 'true');
-    expect(bad).toHaveTextContent('⚠');
+    expect(bad.querySelector("[data-icon='warning']")).not.toBeNull();
     expect(bad).toHaveTextContent('쓸 수 없는 단어가 들어 있어요');
     expect(screen.getByText('#spring').closest('li')).not.toHaveAttribute('aria-invalid');
     expect(screen.queryByText('제목을 입력해 주세요')).not.toBeInTheDocument();

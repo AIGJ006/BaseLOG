@@ -41,7 +41,7 @@ async function verifyEmail(user: ReturnType<typeof userEvent.setup>, email: stri
   await user.click(screen.getByRole('button', { name: '인증 코드 받기' }));
   await user.type(await screen.findByLabelText('인증 코드'), '123456');
   await user.click(screen.getByRole('button', { name: '확인' }));
-  await screen.findByText('✓ 이메일을 확인했어요');
+  await screen.findByText('이메일을 확인했어요');
 }
 
 async function fillForm(user: ReturnType<typeof userEvent.setup>) {
@@ -313,7 +313,7 @@ describe('SignupPage', () => {
     expect(codeInput).toHaveAttribute('aria-invalid', 'true');
 
     await user.click(screen.getByRole('button', { name: '확인' }));
-    expect(await screen.findByText('✓ 이메일을 확인했어요')).toBeInTheDocument();
+    expect(await screen.findByText('이메일을 확인했어요')).toBeInTheDocument();
     expect(screen.getByLabelText('이메일')).toHaveAttribute('readonly');
     expect(screen.getByRole('button', { name: '가입하기' })).toBeEnabled();
 
@@ -344,7 +344,7 @@ describe('SignupPage', () => {
       answer(json(200, { verified: true, signupToken: 'tok-a' }));
     });
 
-    expect(screen.queryByText('✓ 이메일을 확인했어요')).not.toBeInTheDocument();
+    expect(screen.queryByText('이메일을 확인했어요')).not.toBeInTheDocument();
     expect(screen.getByLabelText('이메일')).not.toHaveAttribute('readonly');
     expect(screen.getByRole('button', { name: '가입하기' })).toBeDisabled();
   });

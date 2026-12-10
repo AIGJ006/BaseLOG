@@ -37,7 +37,7 @@ test.describe('에디터는 375px에서도 가로로 넘치지 않는다', () =>
     // 저장 상태는 글자로 보인다
     const status = page.getByRole('status').first();
     await page.getByLabel('본문').fill(`${CONTENT}\n추가 문단`);
-    await expect(status).toHaveText(/^✓ 저장됨 \d{2}:\d{2}$/, { timeout: 10_000 });
+    await expect(status).toHaveText(/^저장됨 \d{2}:\d{2}$/, { timeout: 10_000 });
     await expect(status).toBeVisible();
     await expectNoHorizontalScroll(page, '저장 상태');
 

@@ -182,7 +182,7 @@ describe('SearchPage', () => {
     const second = requestsTo(fetchMock, 'GET', '/api/search/posts')[1];
     expect(paramsOf(second[0]).get('cursor')).toBe('c1');
     expect(paramsOf(second[0]).get('sort')).toBe('latest');
-    expect(screen.getByText('모든 글을 다 봤어요')).toBeInTheDocument();
+    expect(screen.getByText('마지막 글이에요')).toBeInTheDocument();
   });
 
   it('글을 열었다가 뒤로 오면 요청 없이 결과를 복원한다', async () => {

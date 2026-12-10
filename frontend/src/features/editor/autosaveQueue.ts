@@ -42,8 +42,8 @@ export interface AutosaveDeps {
   random?: () => number;
 }
 
-const TOO_LARGE_MESSAGE = '글이 너무 커서 서버에 저장하지 못했어요 — 이 기기에는 저장돼 있어요';
-const LOGIN_MESSAGE = '로그인이 필요해요 — 이 기기에는 저장돼 있어요';
+const TOO_LARGE_MESSAGE = '글이 너무 커서 서버에 저장하지 못했어요. 이 기기에는 저장돼 있어요';
+const LOGIN_MESSAGE = '로그인이 필요해요. 이 기기에는 저장돼 있어요';
 
 export class AutosaveQueue {
   private title: string;

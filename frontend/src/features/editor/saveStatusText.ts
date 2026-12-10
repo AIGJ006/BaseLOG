@@ -24,14 +24,14 @@ export function formatSavedAt(savedAt: string): string {
 export function statusText(status: AutosaveStatus): string {
   switch (status.kind) {
     case 'saved':
-      return `✓ 저장됨 ${formatSavedAt(status.savedAt)}`.trim();
+      return `저장됨 ${formatSavedAt(status.savedAt)}`.trim();
     case 'local':
-      return '● 이 기기에 저장됨 (동기화 대기)';
+      return '이 기기에 저장됨 (올리기 대기)';
     case 'offline':
-      return '⚠ 오프라인 — 이 기기에 저장 중, 연결되면 자동 동기화';
+      return '오프라인. 이 기기에 저장 중이고, 연결되면 자동으로 올려요';
     case 'conflict':
-      return '⚠ 다른 곳에서 수정됨 — 이 기기에만 저장 중';
+      return '다른 곳에서 수정됨. 이 기기에만 저장 중';
     case 'error':
-      return `⚠ ${status.message}`;
+      return status.message;
   }
 }

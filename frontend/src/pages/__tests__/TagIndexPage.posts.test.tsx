@@ -79,7 +79,7 @@ describe('TagIndexPage 태그 글 펼치기', () => {
     await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(12));
     const [, second] = requestsTo(fetchMock, 'GET', '/api/tags/spring-boot/posts');
     expect(String(second[0])).toContain('cursor=c1');
-    expect(screen.getByText('모든 글을 다 봤어요')).toBeInTheDocument();
+    expect(screen.getByText('마지막 글이에요')).toBeInTheDocument();
   });
 
   it('불러오는 중에는 [더 보기]가 비활성이고 실패하면 "불러오지 못했어요 [다시 시도]"', async () => {

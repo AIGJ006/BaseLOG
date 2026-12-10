@@ -25,10 +25,10 @@ describe('CommentForm', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it('비회원 → "로그인하고 댓글을 남겨 보세요 [로그인]" (지금 글로 돌아오는 링크)', () => {
+  it('비회원 → "로그인하면 댓글을 쓸 수 있어요 [로그인]" (지금 글로 돌아오는 링크)', () => {
     renderForm(GUEST);
 
-    expect(screen.getByText('로그인하고 댓글을 남겨 보세요')).toBeInTheDocument();
+    expect(screen.getByText('로그인하면 댓글을 쓸 수 있어요')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '로그인' })).toHaveAttribute(
       'href',
       '/login?returnTo=%2F%40kim%2Fposts%2F7',

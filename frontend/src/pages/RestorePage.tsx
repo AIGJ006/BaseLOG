@@ -22,7 +22,7 @@ import '../features/withdraw/withdraw.css';
  * 탈퇴 유예 계정 복구 화면 `/account/restore` (015 T038, docs/44 §3, research R12). `GET /api/me`의 `restoreExpired`로 두
  * 상태를 보인다 — 복구 가능: 기한·남은 날 + [로그아웃]·[복구하기] / 기한 지남: 안내 + [로그아웃].
  *
- * [복구하기]가 성공하면 로그인 상태를 새로 읽고 홈으로 간다(`RestoreGate`가 "다시 오신 걸 환영해요"를 띄운다). 409
+ * [복구하기]가 성공하면 로그인 상태를 새로 읽고 홈으로 간다(`RestoreGate`가 "계정을 복구했어요"를 띄운다). 409
  * `RESTORE_PERIOD_EXPIRED`면 기한 지남 상태로 바꾼다. 비로그인은 로그인 화면으로, 활동 중이면 홈으로.
  */
 export default function RestorePage() {

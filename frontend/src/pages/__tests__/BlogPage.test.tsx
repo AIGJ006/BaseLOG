@@ -189,7 +189,7 @@ describe('BlogPage', () => {
     await userEvent.click(screen.getByRole('button', { name: '더 보기' }));
 
     await waitFor(() => expect(screen.getAllByTestId('post-card')).toHaveLength(12));
-    expect(screen.getByText('모든 글을 다 봤어요')).toBeInTheDocument();
+    expect(screen.getByText('마지막 글이에요')).toBeInTheDocument();
   });
 
   it('글이 없고 남의 블로그면 "아직 공개한 글이 없어요"', async () => {
@@ -207,7 +207,7 @@ describe('BlogPage', () => {
 
     renderBlog();
 
-    expect(await screen.findByText('첫 글을 써 보세요')).toBeInTheDocument();
+    expect(await screen.findByText('아직 쓴 글이 없어요')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '글쓰기' })).toHaveAttribute('href', '/write/new');
   });
 
@@ -279,7 +279,7 @@ describe('BlogPage', () => {
 
     await waitFor(() => expect(screen.getAllByTestId('post-card')).toHaveLength(12));
     expect(requestsTo(fetchMock, 'GET', '/api/members/kim755030/posts')).toHaveLength(2);
-    expect(screen.getByText('모든 글을 다 봤어요')).toBeInTheDocument();
+    expect(screen.getByText('마지막 글이에요')).toBeInTheDocument();
     vi.restoreAllMocks();
   });
 });
@@ -417,7 +417,7 @@ describe('BlogPage 태그 필터', () => {
 
       await userEvent.click(await screen.findByRole('button', { name: '수락' }));
 
-      expect(await screen.findByRole('button', { name: '친구 끊기' })).toHaveTextContent('친구 ✓');
+      expect(await screen.findByRole('button', { name: '친구 끊기' })).toHaveTextContent('친구');
       expect(screen.getByTestId('blog-counts')).not.toHaveTextContent('친구');
       expect(requestsTo(fetchMock, 'PUT', '/api/members/kim755030/friend')).toHaveLength(1);
     });

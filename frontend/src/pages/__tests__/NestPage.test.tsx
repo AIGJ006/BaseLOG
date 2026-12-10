@@ -129,11 +129,11 @@ describe('NestPage 새 키우기 (021)', () => {
     renderPage();
     await user.click(await screen.findByRole('tab', { name: '둥지' }));
     const star = screen.getByTestId('nest-item-nest-star');
-    expect(within(star).getByRole('button', { name: '🔒 100점 모자라요' })).toBeDisabled();
+    expect(within(star).getByRole('button', { name: '100점 모자라요' })).toBeDisabled();
 
     await user.click(screen.getByRole('tab', { name: '배경' }));
     const autumn = screen.getByTestId('nest-item-bg-autumn');
-    await user.click(within(autumn).getByRole('button', { name: '🔒 150점으로 해금' }));
+    await user.click(within(autumn).getByRole('button', { name: '150점으로 해금' }));
     await waitFor(() => expect(requestsTo(mock, 'PUT', '/api/me/nest/equipped')).toHaveLength(1));
     expect(requestsTo(mock, 'POST', '/api/me/nest/items/bg-autumn')).toHaveLength(1);
     const [, init] = requestsTo(mock, 'PUT', '/api/me/nest/equipped')[0];

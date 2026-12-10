@@ -18,24 +18,24 @@ test.describe('쓰다 만 글을 잃지 않는다', () => {
 
     await page.getByLabel('제목').fill('자동 저장 E2E');
     await page.getByLabel('본문').fill('첫 문단');
-    await expect(status).toHaveText('● 이 기기에 저장됨 (동기화 대기)', { timeout: 2500 });
-    await expect(status).toHaveText(/^✓ 저장됨 \d{2}:\d{2}$/, { timeout: 6000 });
+    await expect(status).toHaveText('이 기기에 저장됨 (올리기 대기)', { timeout: 2500 });
+    await expect(status).toHaveText(/^저장됨 \d{2}:\d{2}$/, { timeout: 6000 });
 
     await page.context().setOffline(true);
     await page.evaluate(() => window.dispatchEvent(new Event('offline')));
     await page.getByLabel('본문').fill('첫 문단\n\n오프라인 문단');
-    await expect(status).toHaveText('⚠ 오프라인 — 이 기기에 저장 중, 연결되면 자동 동기화', {
+    await expect(status).toHaveText('오프라인. 이 기기에 저장 중이고, 연결되면 자동으로 올려요', {
       timeout: 5000,
     });
     await page.context().setOffline(false);
     await page.evaluate(() => window.dispatchEvent(new Event('online')));
     // 서버 요청 제한(5초에 1번)이 걸려 있으면 Retry-After 뒤에 보낸다
-    await expect(status).toHaveText(/^✓ 저장됨 \d{2}:\d{2}$/, { timeout: 15_000 });
+    await expect(status).toHaveText(/^저장됨 \d{2}:\d{2}$/, { timeout: 15_000 });
 
     // 미전송 내용이 있을 때 떠나면 확인창 (beforeunload)
     await page.getByLabel('본문').fill('첫 문단\n\n오프라인 문단\n\n떠나기 직전');
     // 이 기기 저장(1초 뒤)으로 바뀐 것을 본 뒤 떠난다. 그래야 아래 "저장됨"이 새 내용의 서버 저장이다.
-    await expect(status).toHaveText('● 이 기기에 저장됨 (동기화 대기)', { timeout: 2500 });
+    await expect(status).toHaveText('이 기기에 저장됨 (올리기 대기)', { timeout: 2500 });
     let asked = false;
     page.once('dialog', async (dialog) => {
       asked = dialog.type() === 'beforeunload';
@@ -45,7 +45,7 @@ test.describe('쓰다 만 글을 잃지 않는다', () => {
     expect(asked).toBe(true);
 
     // 다른 기기(IndexedDB 없는 새 컨텍스트)에서 열면 서버에 저장된 내용
-    await expect(status).toHaveText(/^✓ 저장됨 \d{2}:\d{2}$/, { timeout: 15_000 });
+    await expect(status).toHaveText(/^저장됨 \d{2}:\d{2}$/, { timeout: 15_000 });
     const other = await browser.newContext({ baseURL });
     const otherPage = await other.newPage();
     await login(otherPage);

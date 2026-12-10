@@ -5,12 +5,13 @@ import AuthorChip from './AuthorChip';
 import RelativeTime from './RelativeTime';
 import { VISIBILITY_OPTIONS } from '../features/visibility/visibilityOptions';
 import './postCard.css';
+import LineIcon from './LineIcon';
 
 /**
  * 글 카드 (005 FR-007~015, 10 §2). 정보 구성은 공통이고 색·글꼴·비율은 CSS 변수로 둔다(research R-09).
  * 친구 공개 글은 썸네일 왼쪽 위에 "👥 친구 공개" 표시를 단다(2026-10-13).
  * 029 둥지 맨 위 고정 글(`showPinned`)은 썸네일 오른쪽 위에 "📌 고정" 표시를 단다.
- * 사진 없는 글은 글자 카드(위쪽 초록 띠 + 요약 7줄)로 그린다(둥지 B 표지는 빈 칸처럼 보여서 바꿈).
+ * 사진 없는 글은 글자 카드(요약 7줄)로 그린다(둥지 B 표지는 빈 칸처럼 보여서 바꿈).
  * 030 공동 작업 글은 친구 공개 표시 옆(왼쪽 위)에 "🤝 공동 작업" 표시를 단다.
  * 제목·요약은 React 텍스트 노드로 넣어 HTML로 해석되지 않는다(원칙 IV).
  */
@@ -42,13 +43,12 @@ export default function PostCard({
       <span className="post-card-badges">
         {card.visibility === 'FRIENDS' && (
           <span data-testid="card-friends-badge" className="post-card-badge">
-            <span aria-hidden="true">{VISIBILITY_OPTIONS.FRIENDS.icon}</span>{' '}
-            {VISIBILITY_OPTIONS.FRIENDS.label}
+            <LineIcon name={VISIBILITY_OPTIONS.FRIENDS.icon} /> {VISIBILITY_OPTIONS.FRIENDS.label}
           </span>
         )}
         {card.collaborative ? (
           <span data-testid="card-collab-badge" className="post-card-badge">
-            <span aria-hidden="true">🤝</span> 공동 작업
+            <LineIcon name="collab" /> 공동 작업
           </span>
         ) : null}
       </span>
@@ -56,7 +56,7 @@ export default function PostCard({
   const pin =
     showPinned && card.pinned ? (
       <span data-testid="card-pinned-badge" className="post-card-badge post-card-badge--pin">
-        <span aria-hidden="true">📌</span> 고정
+        <LineIcon name="pin" /> 고정
       </span>
     ) : null;
   return (
@@ -70,7 +70,7 @@ export default function PostCard({
         boxSizing: 'border-box',
         minWidth: 0,
         border: '1px solid var(--color-border)',
-        borderRadius: 'var(--card-radius, 0.875rem)',
+        borderRadius: '2px',
         background: 'var(--color-surface)',
         overflow: 'hidden',
       }}
@@ -104,7 +104,7 @@ export default function PostCard({
             />
           </span>
         ) : (
-          // 사진 없는 글은 글자 카드: 큰 둥지 B 표지 대신 위쪽 초록 띠와 표시만 두고 요약을 길게 보여 준다
+          // 사진 없는 글은 글자 카드: 표지 없이 표시만 두고 요약을 길게 보여 준다(2026-12-10 위쪽 초록 띠 뺌)
           <span
             data-testid="card-thumb"
             data-empty="true"
@@ -160,10 +160,10 @@ export default function PostCard({
         {showAuthor ? <AuthorChip author={card.author} /> : null}
         <RelativeTime value={card.firstPublicAt} />
         <span data-testid="card-comments" title="댓글 수" style={{ marginLeft: 'auto' }}>
-          💬 {card.commentCount}
+          <LineIcon name="comment" /> {card.commentCount}
         </span>
         <span data-testid="card-likes" title="좋아요 수">
-          ♥ {card.likeCount}
+          <LineIcon name="heart" /> {card.likeCount}
         </span>
       </div>
     </article>

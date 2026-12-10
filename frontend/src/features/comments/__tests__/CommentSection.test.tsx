@@ -180,12 +180,12 @@ describe('CommentSection 읽기', () => {
     expect(document.getElementById('comment-2')).not.toBeNull();
   });
 
-  it('댓글이 없으면 "첫 댓글을 남겨 보세요"', async () => {
+  it('댓글이 없으면 "아직 댓글이 없어요"', async () => {
     stubFetch({ 'GET /api/posts/7/comments': () => json(200, page([])) });
 
     renderSection();
 
-    expect(await screen.findByText('첫 댓글을 남겨 보세요')).toBeInTheDocument();
+    expect(await screen.findByText('아직 댓글이 없어요')).toBeInTheDocument();
   });
 
   it('내용은 HTML로 해석하지 않고 줄바꿈을 지킨다', async () => {

@@ -43,13 +43,13 @@ describe('LikeButton', () => {
     const { unmount } = renderButton(MEMBER, { count: 12 });
     const button = screen.getByRole('button', { name: '좋아요 (12)' });
     expect(button).toHaveAttribute('aria-pressed', 'false');
-    expect(button).toHaveTextContent('♡');
+    expect(button.querySelector("[data-icon='heartOutline']")).not.toBeNull();
     unmount();
 
     renderButton(MEMBER, { liked: true, count: 13 });
     const pressed = screen.getByRole('button', { name: '좋아요 취소 (13)' });
     expect(pressed).toHaveAttribute('aria-pressed', 'true');
-    expect(pressed).toHaveTextContent('♥');
+    expect(pressed.querySelector("[data-icon='heart']")).not.toBeNull();
     expect(screen.getByTestId('like-count')).toHaveTextContent('13');
   });
 
@@ -105,7 +105,7 @@ describe('LikeButton', () => {
 
     await user.click(screen.getByRole('button', { name: '좋아요 (12)' }));
 
-    expect(screen.getByRole('status')).toHaveTextContent('로그인하고 좋아요를 눌러 보세요');
+    expect(screen.getByRole('status')).toHaveTextContent('로그인하면 좋아요를 누를 수 있어요');
     expect(screen.getByRole('link', { name: '로그인' })).toHaveAttribute(
       'href',
       `/login?returnTo=${encodeURIComponent('/@kim755030/posts/7?comment=3')}`,
@@ -134,7 +134,8 @@ describe('LikeButton', () => {
 
     expect(screen.queryByRole('button')).toBeNull();
     expect(screen.getByTestId('like-count')).toHaveTextContent('12');
-    expect(screen.getByLabelText('좋아요 12')).toHaveTextContent('♥12');
+    expect(screen.getByLabelText('좋아요 12')).toHaveTextContent('12');
+    expect(screen.getByLabelText('좋아요 12').querySelector("[data-icon='heart']")).not.toBeNull();
   });
 
   it('401·403 응답도 같은 안내로 바꾼다', async () => {

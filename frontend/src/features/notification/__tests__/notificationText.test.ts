@@ -82,7 +82,7 @@ describe('notificationText', () => {
       notificationPlainText(
         notification({ ...base, type: 'REPORT_RESOLVED', report: { result: 'ACTION_TAKEN' } }),
       ),
-    ).toBe('신고하신 내용을 검토해 조치했어요. 알려 주셔서 고마워요');
+    ).toBe('신고하신 내용을 검토해 조치했어요');
     expect(
       notificationPlainText(
         notification({ ...base, type: 'REPORT_RESOLVED', report: { result: 'NO_VIOLATION' } }),
