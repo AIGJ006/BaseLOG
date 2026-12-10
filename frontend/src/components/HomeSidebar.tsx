@@ -4,7 +4,6 @@ import { listTagPosts, listTrendingTags } from '../api/tags';
 import type { PostCard } from '../api/types/reading';
 import type { TagCount } from '../api/types/tags';
 import { tagPath } from '../features/tag/tagPath';
-import NestB from './NestB';
 import RelativeTime from './RelativeTime';
 import './homeSidebar.css';
 
@@ -162,13 +161,11 @@ function TagSpotlight({ tags }: { tags: TagCount[] }) {
                       <RelativeTime value={post.firstPublicAt} />
                     </span>
                   </span>
-                  <span className="home-sidebar-post-thumb">
-                    {post.thumbnailUrl ? (
+                  {post.thumbnailUrl ? (
+                    <span className="home-sidebar-post-thumb">
                       <img src={post.thumbnailUrl} alt="" loading="lazy" />
-                    ) : (
-                      <NestB />
-                    )}
-                  </span>
+                    </span>
+                  ) : null}
                 </Link>
               </li>
             ))}
