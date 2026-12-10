@@ -91,7 +91,8 @@ test.describe('읽기 화면은 375px~1024px에서 넘치지 않는다', () => {
         expect(Math.max(...homeRows), '375px는 한 줄에 카드 1개').toBe(1);
       }
       if (width === 1024) {
-        expect(Math.max(...homeRows), '1024px는 한 줄에 카드 여러 개').toBeGreaterThan(1);
+        // 2026-12-10 홈은 한 줄 목록형: 어느 폭에서도 한 줄에 글 하나
+        expect(Math.max(...homeRows), '1024px도 한 줄에 글 1개').toBe(1);
       }
 
       await page.goto(blogUrl);
