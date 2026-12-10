@@ -2,8 +2,8 @@ import { useCallback } from 'react';
 import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import { listHomePosts } from '../api/posts';
 import LoadMoreButton, { INITIAL_LOAD_FAILED_TEXT } from '../components/LoadMoreButton';
-import PostCard from '../components/PostCard';
-import PostCardGrid from '../components/PostCardGrid';
+import PostRow from '../components/PostRow';
+import PostRowList from '../components/PostRowList';
 import { useSession } from '../features/auth/useSession';
 import { useCursorList } from '../features/post-list/useCursorList';
 import TrendingList from '../features/trending/TrendingList';
@@ -98,11 +98,11 @@ function LatestPosts() {
 
   return (
     <>
-      <PostCardGrid>
+      <PostRowList>
         {list.items.map((card) => (
-          <PostCard key={card.id} card={card} showAuthor />
+          <PostRow key={card.id} card={card} />
         ))}
-      </PostCardGrid>
+      </PostRowList>
       {list.initialError ? (
         <p role="status" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
           {INITIAL_LOAD_FAILED_TEXT}{' '}
