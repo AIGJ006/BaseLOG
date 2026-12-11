@@ -181,7 +181,8 @@ test.describe('알림 (011)', () => {
         timeout: 2_000,
       });
     }).toPass({ timeout: 15_000 });
-    await expect(likePanel.getByText(/을 좋아해요/)).toHaveCount(1);
+    // 같은 회원을 쓰는 다른 spec의 좋아요 알림이 남아 있을 수 있어 이 글 것만 센다
+    await expect(likePanel.getByText(`「${title}」을 좋아해요`)).toHaveCount(1);
     await call(c.page, 'DELETE', `/api/posts/${post.id}/like`);
     await expect(async () => {
       likePanel = await openBell(a.page);
@@ -271,7 +272,11 @@ test.describe('알림 (011)', () => {
 
     // 9) [모두 읽음] → 배지 사라짐. [모든 알림 보기] → /notifications (20개씩), [×]로 삭제
     await call(b.page, 'POST', `/api/posts/${post.id}/comments`, { content: `둘째 댓글 ${stamp}` });
-    await waitForItems(a.page, (items) => items.filter((i) => i.type === 'COMMENT').length === 2);
+    // 같은 회원을 쓰는 다른 spec의 댓글 알림이 섞일 수 있어 이 글의 댓글 알림만 센다
+    await waitForItems(
+      a.page,
+      (items) => items.filter((i) => i.type === 'COMMENT' && i.post?.title === title).length === 2,
+    );
     const readPanel = await openBell(a.page);
     await expect(a.page.getByTestId('notification-badge')).toBeVisible();
     await readPanel.getByRole('button', { name: '모두 읽음' }).click();

@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { PostCard, PostCardPage } from '../../../api/types/reading';
+import * as listRestore from '../listRestore';
 import { useCursorList } from '../useCursorList';
 
 function card(id: number): PostCard {
@@ -23,6 +24,27 @@ function page(ids: number[], nextCursor: string | null): PostCardPage {
 
 /** 이어 보기 훅 (005 FR-004·005, research R-10). */
 describe('useCursorList', () => {
+  // 모듈 안의 "목록을 떠났는가" 값을 쓰므로 이 파일의 맨 앞에 둔다
+  it('주소를 직접 연 첫 화면은 보관한 목록이 있어도 새로 받고, 앱 안에서 떠났다 돌아오면 복원한다', async () => {
+    listRestore.save('feed', { items: [card(9)], nextCursor: null, scrollY: 0 });
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const load = vi.fn<(cursor?: string | null) => Promise<PostCardPage>>(async () =>
+      page([3, 2], null),
+    );
+
+    const first = renderHook(() => useCursorList(load, { listKey: 'feed', restore: true }));
+    await waitFor(() => expect(first.result.current.items.map((item) => item.id)).toEqual([3, 2]));
+    expect(load).toHaveBeenCalledTimes(1);
+    first.unmount();
+
+    const back = renderHook(() => useCursorList(load, { listKey: 'feed', restore: true }));
+    expect(back.result.current.items.map((item) => item.id)).toEqual([3, 2]);
+    expect(load).toHaveBeenCalledTimes(1);
+    back.unmount();
+    sessionStorage.clear();
+    vi.restoreAllMocks();
+  });
+
   it('첫 요청은 커서 없이 보낸다', async () => {
     const load = vi.fn<(cursor?: string | null) => Promise<PostCardPage>>(async () =>
       page([3, 2, 1], 'c1'),

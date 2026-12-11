@@ -13,7 +13,8 @@ import * as listRestore from './listRestore';
  * - `load` 함수가 바뀌면(예: 블로그 주소가 바뀌면) 처음부터 다시 받는다.
  * - 뒤로 가기 복원(005 T069, US6 #1·#2): `listKey`를 주면 불러온 카드·다음 위치·스크롤 위치를 `listRestore`에 둔다
  *   (카드가 늘 때와 화면을 떠날 때 — 라우트 이동으로 내려갈 때·`pagehide`). `restore`가 true이고 30분 안의 값이 있으면
- *   요청 없이 그 카드로 시작하고 스크롤 위치를 되돌린다.
+ *   요청 없이 그 카드로 시작하고 스크롤 위치를 되돌린다. 단, 앱 안에서 목록을 떠났다가 돌아왔거나 브라우저 뒤로 가기로 문서가
+ *   열렸을 때만이다 — 주소를 직접 열거나 새로 고치면 새로 받는다.
  * - 012: 항목 타입을 넓혔다(검색 결과 카드 `PostSearchItem`처럼 `id`가 있는 값이면 된다. 기본은 `PostCard`). 마지막 실패의
  *   오류를 `error`로 돌려준다(429·410 문구 판단용).
  */
@@ -93,11 +94,28 @@ function append<T extends CursorItem>(previous: ListState<T>, page: CursorPage<T
   };
 }
 
+/**
+ * 이 문서를 연 뒤 목록 화면을 한 번이라도 떠났는가. 앱 안에서 다른 화면으로 갔다가 뒤로 온 경우에만 복원하려고 둔다.
+ * 주소를 직접 열거나 새로 고친 첫 화면도 라우터에는 `POP`으로 보여서, 이것 없이는 30분 안의 옛 목록이 그대로 나왔다
+ * (예: 친구를 끊은 뒤 /friends를 다시 열어도 그 친구 글이 남음 — E2E friend-feed, 2026-12-11).
+ */
+let leftListInApp = false;
+
+/** 첫 화면이 브라우저 뒤로·앞으로 가기로 열렸는가 (문서가 새로 열린 경우의 뒤로 가기). */
+function documentOpenedByHistory(): boolean {
+  if (typeof performance === 'undefined' || typeof performance.getEntriesByType !== 'function') {
+    return false;
+  }
+  const entry = performance.getEntriesByType('navigation')[0] as
+    PerformanceNavigationTiming | undefined;
+  return entry?.type === 'back_forward';
+}
+
 function restoreFrom<T extends CursorItem>(
   listKey: string | undefined,
   restore: boolean,
 ): Boot<T> | null {
-  if (!listKey || !restore) {
+  if (!listKey || !restore || !(leftListInApp || documentOpenedByHistory())) {
     return null;
   }
   const saved = listRestore.load(listKey);
@@ -207,6 +225,7 @@ export function useCursorList<T extends CursorItem = PostCard>(
     return () => {
       window.removeEventListener('pagehide', onPageHide);
       persist(listKey, latest.current);
+      leftListInApp = true;
     };
   }, [listKey]);
 

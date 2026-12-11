@@ -163,7 +163,10 @@ test.describe('트렌딩·검색 (012)', () => {
     // 9) [사람] 탭
     await page.goto(`/search?q=${encodeURIComponent(AUTHOR_NICKNAME)}`);
     await page.getByRole('tab', { name: '사람' }).click();
-    const person = page.getByTestId('person-item').filter({ hasText: `@${AUTHOR_HANDLE}` });
+    // 주소가 앞부분만 같은 다른 회원(예: e2eauthor2)과 섞이지 않게 주소 끝까지 맞춘다
+    const person = page
+      .getByTestId('person-item')
+      .filter({ hasText: new RegExp(`@${AUTHOR_HANDLE}(?![a-z0-9_-])`) });
     await expect(person).toHaveCount(1);
     await setScreen(page, { width: 375, height: 812 });
     await noHorizontalScroll(page);

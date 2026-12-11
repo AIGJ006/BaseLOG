@@ -101,9 +101,9 @@ test.describe('공개 범위와 권한 (004)', () => {
     };
     expect(home.items.map((item) => item.id)).not.toContain(postId);
 
-    // 시나리오 4: FRIENDS 미적용 → 400, 비회원 → 401
+    // 시나리오 4: 없는 값 → 400, 비회원 → 401 (FRIENDS는 친구 공개가 생기며 쓸 수 있는 값이 됐다)
     const friends = await api(page, 'PUT', `/api/posts/${postId}/visibility`, {
-      visibility: 'FRIENDS',
+      visibility: 'NOBODY',
     });
     expect(friends.status()).toBe(400);
     expect(((await friends.json()) as { code: string }).code).toBe('INVALID_VISIBILITY');

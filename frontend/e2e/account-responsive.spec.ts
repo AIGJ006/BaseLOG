@@ -67,7 +67,7 @@ test.describe('계정 화면 375px·입력 칸·로그아웃 정리', () => {
     }
   });
 
-  test('비밀번호 규칙은 글자 + ✓, 주소 칸은 소문자·- 차단·한글 자판은 영문으로', async ({
+  test('비밀번호 규칙은 글자 + 아이콘(충족 표시), 주소 칸은 소문자·- 차단·한글 자판은 영문으로', async ({
     page,
   }) => {
     await page.goto('/signup');
@@ -78,11 +78,14 @@ test.describe('계정 화면 375px·입력 칸·로그아웃 정리', () => {
     expect(count).toBeGreaterThan(1);
     for (let i = 0; i < count; i++) {
       await expect(rules.nth(i)).toHaveAttribute('data-met', 'true');
-      await expect(rules.nth(i)).toContainText('✓');
-      expect((await rules.nth(i).innerText()).replace(/[✓✗\s]/g, '').length).toBeGreaterThan(0);
+      // ✓·✗는 선 아이콘으로 바뀌었고, 화면 읽기용 숨김 글자 "충족"·"아직 아니에요"가 함께 있다
+      await expect(rules.nth(i)).toContainText('충족');
+      expect((await rules.nth(i).innerText()).replace(/충족|\s/g, '').length).toBeGreaterThan(0);
     }
     await page.getByLabel('비밀번호', { exact: true }).fill('abc');
-    await expect(page.locator('ul.password-rules li[data-met="false"]').first()).toContainText('✗');
+    await expect(page.locator('ul.password-rules li[data-met="false"]').first()).toContainText(
+      '아직 아니에요',
+    );
 
     const handle = page.getByLabel('둥지 주소');
     await expect(handle).toHaveAttribute('inputmode', 'url');

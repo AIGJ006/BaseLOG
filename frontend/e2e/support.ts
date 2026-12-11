@@ -85,12 +85,13 @@ export async function publish(
   title: string,
   contentMd: string,
   baseVersion = 0,
+  thumbnailUrl: string | null = null,
 ) {
   const response = await api(
     page,
     'POST',
     `/api/posts/${postId}/publish`,
-    { title, contentMd, tags: [], visibility: 'PUBLIC', baseVersion },
+    { title, contentMd, tags: [], visibility: 'PUBLIC', baseVersion, thumbnailUrl },
     { 'Idempotency-Key': crypto.randomUUID() },
   );
   expect(response.status(), await response.text()).toBe(200);

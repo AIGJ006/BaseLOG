@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { createPost, hasAccount, login, publish } from './support';
+import { createPost, hasAccount, login, PC_MIN_WIDTH, publish } from './support';
 
 /**
  * 014 quickstart §3 종단 흐름 (T063): 회원 B 신고 → 관리자 K 처리 화면에서 숨기기 → B에게 글 404 → 작성자 A 상세 숨김 안내 →
@@ -24,7 +24,13 @@ async function loginAs(page: Page, email: string): Promise<void> {
 }
 
 async function pageFor(browser: Browser, email: string | null, width = 1280): Promise<Page> {
-  const context = await browser.newContext({ viewport: { width, height: 812 } });
+  // PC는 창이 좁아도 배치를 유지하므로(support PC_MIN_WIDTH), 좁은 폭은 터치 화면으로 흉내 내야 좁은 화면 배치가 나온다
+  const touch = width < PC_MIN_WIDTH;
+  const context = await browser.newContext({
+    viewport: { width, height: 812 },
+    isMobile: touch,
+    hasTouch: touch,
+  });
   const page = await context.newPage();
   if (email) {
     await loginAs(page, email);

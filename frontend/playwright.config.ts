@@ -7,6 +7,8 @@ const executablePath = process.env.E2E_CHROMIUM_PATH || undefined;
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: false,
+  // 시험 회원을 여러 spec이 같이 쓰므로(글·알림·친구가 섞인다) CI에서는 한 줄로 돌린다
+  workers: process.env.CI ? 1 : undefined,
   retries: 0,
   reporter: 'list',
   use: {
