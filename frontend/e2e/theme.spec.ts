@@ -74,7 +74,14 @@ test.describe('US1 처음 방문하면 기기 설정을 따른다', () => {
     await page.waitForFunction(() =>
       Array.from(document.styleSheets).some((sheet) => sheet.href?.includes('/assets/')),
     );
-    expect(await page.evaluate(() => document.getElementById('root')?.childElementCount)).toBe(0);
+    // 앱이 아직 그리지 않았다: root에는 서버가 넣은 검색 로봇용 숨김 글(.visually-hidden)만 있다(1.5.3 검색 노출)
+    expect(
+      await page.evaluate(() =>
+        Array.from(document.getElementById('root')?.children ?? []).every((el) =>
+          el.classList.contains('visually-hidden'),
+        ),
+      ),
+    ).toBe(true);
     expect(await html(page)).toEqual({ theme: 'dark', choice: 'system' });
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
       DARK_BG,

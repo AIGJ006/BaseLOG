@@ -229,3 +229,11 @@
   order: 1;
   text-align: right;
 }
+
+/*
+ * [삭제] 단추는 클래스 없는 단추라 글자색을 부모(흐린 메타 글자색)에서 물려받아 라이트에서 대비가 4.21:1로 모자랐다
+ * (E2E theme.spec SC-004, 2026-12-11). 본문 글자색으로 맞춘다.
+ */
+.author-actions > button {
+  color: var(--color-text);
+}

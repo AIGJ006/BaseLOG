@@ -131,12 +131,12 @@ test.describe('친구·피드', () => {
     await expect(area).toHaveAttribute('data-status', 'REQUEST_SENT');
     expect(await friendCountOf(a.page, bHandle)).toBe(startCount);
 
-    // 3) B로 A 블로그 → [수락]·[거절] → [수락] → [친구 ✓]
+    // 3) B로 A 블로그 → [수락]·[거절] → [수락] → [친구 ✓] (✓는 글자 대신 선 아이콘)
     await b.page.goto(`/@${aHandle}`);
     const bArea = b.page.locator('.friend-button');
     await expect(bArea.getByRole('button', { name: '거절' })).toBeVisible();
     await bArea.getByRole('button', { name: '수락' }).click();
-    await expect(bArea.getByRole('button', { name: '친구 끊기' })).toHaveText('친구 ✓');
+    await expect(bArea.getByRole('button', { name: '친구 끊기' })).toContainText('친구');
 
     // 4) A가 B 블로그를 새로 고치면 [친구 ✓], 친구 수 +1. 글 상세 작성자 카드도 [친구 ✓]
     await a.page.reload();

@@ -44,7 +44,7 @@ test.describe('내 둥지 관리 글·휴지통 (006)', () => {
 
   test('비회원은 로그인 화면으로 가고 돌아올 주소가 붙는다', async ({ page }) => {
     await page.goto('/manage/trash');
-    await expect(page).toHaveURL(/\/login\?returnTo=%2Fmanage%2Fposts%3Ftab%3Dtrash$/);
+    await expect(page).toHaveURL(/\/login\?returnTo=%2Fmanage%2Ftrash$/);
   });
 
   test('탭 글 수, 삭제 → 휴지통 → 복구, 이미 처리된 글, 375px', async ({ page }) => {
@@ -95,7 +95,8 @@ test.describe('내 둥지 관리 글·휴지통 (006)', () => {
     await expect(row(page, publishedTitle)).toHaveCount(0);
 
     // 5) 다른 탭에서 이미 처리한 글 — [삭제]는 FR-025(이미 휴지통이면 200)라 오류 없이 줄만 빠지고,
-    //    [복구]는 404라 이유를 보이고 목록을 다시 불러온다
+    //    [복구]는 404라 이유를 보이고 목록을 다시 불러온다. 휴지통은 왼쪽 탭의 따로 된 화면이라 글 화면으로 돌아간다
+    await page.goto('/manage/posts');
     await page.getByRole('tab', { name: /^임시글/ }).click();
     await expect(row(page, otherDraftTitle)).toBeVisible();
     await viaApi(page, 'DELETE', `/api/posts/${otherDraft}`);

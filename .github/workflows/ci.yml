@@ -4,6 +4,9 @@
 # dev 머지 뒤에는 다시 돌리지 않는다(PR에서 통과한 것을 deploy.yml이 바로 배포).
 #  - backend: ./mvnw verify (단위 시험 + 통합 시험. DB·Redis·MinIO는 Testcontainers가 러너의 도커로 띄운다), 코드 모양(spotless) 검사 포함
 #  - frontend: npm ci → lint → 시험(vitest) → 빌드(tsc + vite)
+#  - e2e: 화면·백엔드 어느 쪽이든 바뀌면 앱을 실제로 띄워 Playwright 브라우저 시험(frontend/e2e)을 돌린다.
+#         DB·Redis·MinIO·Mailpit은 docker compose로, 앱은 화면을 넣어 빌드한 jar로 띄운다. 시험 회원은
+#         scripts/make-e2e-account.sh가 가입 인증 코드 흐름 그대로 만든다(값은 이 작업에서만 쓰는 일회용).
 # 비밀값은 쓰지 않는다.
 name: ci
 
@@ -91,3 +94,104 @@ jobs:
         run: npm test
       - name: 빌드
         run: npm run build
+
+  e2e:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      # 이 작업에서만 쓰는 일회용 값(실제 비밀값 아님). 러너가 끝나면 컨테이너와 함께 사라진다
+      POSTGRES_PASSWORD: e2e-db-password
+      STORAGE_ROOT_USER: e2e-storage
+      STORAGE_ROOT_PASSWORD: e2e-storage-password
+      E2E_PASSWORD: 'Nest#2026pw!'
+      E2E_EMAIL: author@example.com
+      E2E_EMAIL2: reader@example.com
+      E2E_PASSWORD2: 'Nest#2026pw!'
+      E2E_READER_EMAIL: reader@example.com
+      E2E_AUTHOR2_EMAIL: writer@example.com
+      E2E_ADMIN_EMAIL: keeper@example.com
+      E2E_LONELY_EMAIL: lonely@example.com
+      E2E_UNVERIFIED_EMAIL: newbie@example.com
+      E2E_AUTHOR_HANDLE: e2eauthor
+      E2E_AUTHOR_NICKNAME: e2eauthor
+      E2E_VIEW_FLUSH_MS: '5000'
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.7.1
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: DB·Redis·저장소·메일 띄우기
+        run: |
+          touch .env  # compose 파일의 app 서비스가 .env를 읽는다(여기서는 app을 띄우지 않음)
+          docker compose up -d --wait postgres redis minio mailpit
+          docker compose run --rm minio-init
+
+      - name: 화면 빌드
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: 앱 빌드 (화면 포함)
+        run: |
+          mkdir -p backend/src/main/resources/static
+          cp -r frontend/dist/. backend/src/main/resources/static/
+          cd backend && ./mvnw -B -ntp -DskipTests -Dspotless.check.skip=true package
+
+      - name: 앱 띄우기
+        env:
+          SPRING_PROFILES_ACTIVE: local
+          BLOG_IMAGE_STORAGE_ENDPOINT: http://localhost:9000
+          BLOG_IMAGE_STORAGE_ACCESS_KEY: blog-app-local
+          BLOG_IMAGE_STORAGE_SECRET_KEY: blog-app-local-secret
+          SPRING_MAIL_HOST: localhost
+          SPRING_MAIL_PORT: '1025'
+          # 시험이 여러 번 로그인·댓글을 하므로 한도를 넉넉히, 트렌딩·조회수는 시험이 기다릴 수 있게(trending·like-view spec 설명)
+          BLOG_AUTH_LOGIN_IP_LIMIT_PER_MINUTE: '1000'
+          BLOG_COMMENT_RATELIMIT_CREATE_LIMIT: '100'
+          BLOG_TRENDING_REFRESH_ON_STARTUP: 'false'
+          BLOG_TRENDING_REFRESH_CRON: '-'
+          BLOG_VIEW_FLUSH_INTERVAL: 5s
+        run: |
+          nohup java -jar backend/target/blog-*.jar > app.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf -o /dev/null http://localhost:8080/api/auth/csrf; then echo "앱이 떴습니다"; exit 0; fi
+            sleep 3
+          done
+          echo "앱이 3분 안에 뜨지 않았습니다"; tail -100 app.log; exit 1
+
+      - name: 시험 회원 만들기
+        run: >-
+          bash scripts/make-e2e-account.sh
+          author@example.com:e2eauthor reader@example.com:e2ereader writer@example.com:e2ewriter
+          keeper@example.com:e2ekeeper:admin lonely@example.com:e2elonely newbie@example.com:e2enewbie:unverified
+
+      - name: 브라우저 설치
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E 시험
+        working-directory: frontend
+        run: |
+          export E2E_PG_CONTAINER=$(docker compose ps -q postgres)
+          npx playwright test
+
+      - name: 실패 기록 올리기
+        if: failure()
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: e2e-results
+          path: |
+            frontend/test-results/
+            app.log
+          retention-days: 7

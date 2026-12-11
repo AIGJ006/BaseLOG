@@ -140,7 +140,8 @@ test.describe('사진 붙여넣기 업로드', () => {
   });
 
   // 003 T098 (SC-013, 005 SC-005 측정 — quickstart §4): 사진 든 공개 글 9개 → 홈 카드 썸네일 9장 전송량 합계
-  test('홈 카드 9장의 썸네일 전송량은 원본의 약 1/9', async ({ page, browser }) => {
+  test('홈 카드 9장의 썸네일 전송량은 원본의 약 1/9', async ({ page, browser, isMobile }) => {
+    test.skip(isMobile, '전송량은 화면 폭과 무관 — desktop에서만(두 번 돌면 홈 카드가 섞인다)');
     test.setTimeout(300_000);
     const source = process.env.E2E_SC001_FILE ? readFileSync(process.env.E2E_SC001_FILE) : FIXTURE;
     await login(page);
@@ -153,7 +154,8 @@ test.describe('사진 붙여넣기 업로드', () => {
       await expect(textarea).toHaveValue(IMAGE_MD, { timeout: 60_000 });
       const content = await textarea.inputValue();
       originals.push(IMAGE_MD.exec(content)![1]);
-      await publish(page, postId, `카드 ${i + 1}`, content);
+      // 썸네일은 등록 설정에서 고른 사진만 쓴다(019) — 붙인 사진을 썸네일로 고른다
+      await publish(page, postId, `카드 ${i + 1}`, content, 0, originals[i]);
     }
 
     // 캐시가 빈 새 창으로 홈을 연다

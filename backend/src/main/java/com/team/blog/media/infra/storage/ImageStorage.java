@@ -59,7 +59,4 @@ public interface ImageStorage {
      * @return 지우지 못한 키 (모두 성공이면 빈 집합)
      */
     Set<String> deleteAll(Collection<String> keys);
-
-    /** 서버가 받은 바이트를 그대로 올린다 (PROXY 모드). */
-    void put(String key, String contentType, long size, InputStream content);
 }

@@ -62,7 +62,8 @@ blog:
     # 공개 버킷 직접 주소. CSP(img-src·connect-src)와 이미지 주소·정화 허용 목록이 이 값 하나를 쓴다 (12 §8, H3)
     public-base-url: ${BLOG_IMAGE_PUBLIC_BASE_URL:http://localhost:9000/blog}
     # ---- 003 사진 업로드 (data-model §5, media ImageProperties) ----
-    upload-mode: DIRECT            # DIRECT | PROXY (research R2, 운영 점검 결과로 정함)
+    # 업로드는 브라우저가 저장소 서명 주소로 직접 올리는 방식 하나다. 서버 경유(PROXY) 대체안(research R2)은
+    # 운영 점검(CORS)이 통과해 쓰지 않기로 하고 설정·코드를 지웠다(2026-12-11).
     quota-bytes: 1073741824        # 1인 1GB (FR-013)
     daily-limit: 200               # 하루 장수, 한국 시간 0시 기준 (FR-013)
     per-minute-limit: 20           # 1분 장수 (FR-011)

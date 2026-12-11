@@ -66,9 +66,9 @@ docker compose up -d --build  # 처음엔 몇 분 걸려요. Ollama 모델(약 1
 | 화면 시험·린트·빌드 | `npm test` · `npm run lint` · `npm run build` (`frontend/`) |
 | 백엔드 시험 전체 | `./mvnw verify` (`backend/`, Docker가 켜져 있어야 함 — Testcontainers가 DB·Redis·MinIO를 띄워요) |
 | 코드 모양 맞추기 | `./mvnw spotless:apply` (`backend/`) · `npm run format` (`frontend/`) |
-| E2E | `npm run test:e2e` (`frontend/`, 앱이 떠 있어야 함) |
+| E2E | 앱을 띄우고 시험 회원을 만든 뒤 `npm run test:e2e` (`frontend/`). 회원은 `E2E_PASSWORD=... bash scripts/make-e2e-account.sh 이메일:주소[:admin\|unverified] ...`, 넣을 환경 변수는 ci.yml `e2e` 작업과 같게 |
 
-PR을 올리면 GitHub Actions의 **ci**가 같은 시험(백엔드 verify, 화면 lint·test·build) 중 바뀐 쪽을 돌려요. 초록이 돼야 머지합니다.
+PR을 올리면 GitHub Actions의 **ci**가 같은 시험(백엔드 verify, 화면 lint·test·build) 중 바뀐 쪽을 돌리고, 코드가 바뀌었으면 앱을 실제로 띄워 E2E(Playwright)도 돌려요. 초록이 돼야 머지합니다. E2E가 실패하면 Actions 화면의 `e2e-results`(실패 화면·앱 로그)를 받아 봐요.
 
 코드 품질은 **sonar** 워크플로가 PR과 dev 머지 때 SonarQube 서버(프로젝트 키 `BaseLOG`)로 분석해요. 결과는 SonarQube 화면에서 보고, 이 검사는 배포를 막지 않아요. 서버는 http://s4.java21.net:9000, 필요한 Secret은 `SONAR_TOKEN`. 커버리지(백엔드 JaCoCo, 화면 `npm run test:coverage`)도 함께 올라가요. 로컬에서 화면 커버리지만 보려면 `frontend/`에서 `npm run test:coverage`.
 

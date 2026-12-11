@@ -24,7 +24,7 @@ import org.testcontainers.utility.DockerImageName;
  *
  * <p>컨테이너는 static 싱글턴으로 한 번만 띄우고 모든 테스트 클래스가 재사용한다(같은 설정이면 Spring 컨텍스트도 재사용). 이미지 태그는
  * docker-compose.yml과 같게 둔다. 각 테스트 전에 {@code flyway_schema_history}·{@code shedlock}을 뺀 모든 테이블을 비우고
- * Redis를 FLUSHALL 하고 회로 차단기를 닫는다.
+ * Redis를 FLUSHALL 하고(시간 초과면 몇 번 더 시도) 회로 차단기를 닫는다.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc
@@ -44,10 +44,16 @@ public abstract class IntegrationTestBase {
                     .withUsername("blog")
                     .withPassword("blog");
 
+    /**
+     * 시험용 Redis는 디스크에 쓰지 않는다. 기본 설정은 RDB 저장 시점이 있어 FLUSHALL이 RDB 파일을 동기로 쓰는데, 느린 CI 러너에서는 이것이 앱의 명령
+     * 시간 제한(500ms)을 넘겨 각 시험 앞 초기화가 "Redis command timed out"으로 가끔 실패했다(2026-12-11 CI 기록 확인).
+     */
     @ServiceConnection(name = "redis")
     @SuppressWarnings("resource")
     static final GenericContainer<?> REDIS =
-            new GenericContainer<>(DockerImageName.parse(REDIS_IMAGE)).withExposedPorts(6379);
+            new GenericContainer<>(DockerImageName.parse(REDIS_IMAGE))
+                    .withExposedPorts(6379)
+                    .withCommand("redis-server", "--save", "", "--appendonly", "no");
 
     static {
         POSTGRES.start();
@@ -101,15 +107,40 @@ public abstract class IntegrationTestBase {
         if (targets != null) {
             jdbc.execute("TRUNCATE TABLE " + targets + " RESTART IDENTITY CASCADE");
         }
-        redis.execute(
-                (org.springframework.data.redis.core.RedisCallback<Void>)
-                        connection -> {
-                            connection.serverCommands().flushAll();
-                            return null;
-                        });
+        flushRedis();
         mailSender.clear();
         if (circuitBreakers != null) {
             circuitBreakers.getAllCircuitBreakers().forEach(CircuitBreaker::reset);
+        }
+    }
+
+    /**
+     * 시험 앞 초기화의 FLUSHALL. 시험 대상이 아니라 준비 단계라서, 러너가 잠깐 느려 명령 시간 제한(500ms)에 걸리면 몇 번 더 시도한다. 앞선 시험의 장애
+     * 재현(docker pause) 직후 연결이 다시 붙는 동안의 시간 초과도 여기서 넘긴다.
+     */
+    private void flushRedis() {
+        int attempts = 0;
+        while (true) {
+            try {
+                redis.execute(
+                        (org.springframework.data.redis.core.RedisCallback<Void>)
+                                connection -> {
+                                    connection.serverCommands().flushAll();
+                                    return null;
+                                });
+                return;
+            } catch (org.springframework.dao.QueryTimeoutException
+                    | org.springframework.data.redis.RedisConnectionFailureException e) {
+                if (++attempts >= 5) {
+                    throw e;
+                }
+                try {
+                    Thread.sleep(200L * attempts);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    throw e;
+                }
+            }
         }
     }
 

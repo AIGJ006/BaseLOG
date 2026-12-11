@@ -33,7 +33,7 @@ async function mockAi(page: Page): Promise<Mock> {
     json(route, 200, {
       available: true,
       consentRequired: !mock.agreed,
-      consentVersion: '2026-10-08',
+      consentVersion: '2026-10-14',
       provider: 'GEMINI',
       remainingToday: 20,
     }),
@@ -45,7 +45,7 @@ async function mockAi(page: Page): Promise<Mock> {
         code: 'AI_CONSENT_REQUIRED',
         message: 'AI 태그 추천을 쓰려면 먼저 동의해 주세요',
         errors: [],
-        details: { version: '2026-10-08' },
+        details: { version: '2026-10-14' },
       });
     }
     return json(route, 200, {
@@ -62,8 +62,8 @@ async function mockAi(page: Page): Promise<Mock> {
       mock.agreed = true;
       return json(route, 200, {
         agreed: true,
-        version: '2026-10-08',
-        currentVersion: '2026-10-08',
+        version: '2026-10-14',
+        currentVersion: '2026-10-14',
         agreedAt: new Date().toISOString(),
       });
     }
@@ -92,7 +92,7 @@ test.describe('AI 태그 추천 (013)', () => {
 
     // 1) 동의 창 — 처음 초점은 [동의하고 추천받기], 동의 전에는 추천 요청이 가지 않는다
     await publishDialog.getByRole('button', { name: 'AI 태그 추천' }).click();
-    const consent = page.getByRole('dialog', { name: 'AI 태그 추천을 쓰기 전에 확인해 주세요' });
+    const consent = page.getByRole('dialog', { name: 'AI 기능을 쓰기 전에 확인해 주세요' });
     await expect(consent).toBeVisible();
     await expect(consent.getByRole('button', { name: '동의하고 추천받기' })).toBeFocused();
     expect(mock.suggestCalls).toBe(0);
@@ -102,7 +102,7 @@ test.describe('AI 태그 추천 (013)', () => {
     await expect(consent).toBeHidden();
     const suggested = publishDialog.getByRole('list', { name: 'AI 추천 태그' });
     await expect(suggested.getByRole('button')).toHaveCount(2);
-    expect(mock.agreeBodies).toEqual([{ version: '2026-10-08' }]);
+    expect(mock.agreeBodies).toEqual([{ version: '2026-10-14' }]);
     expect(mock.suggestCalls).toBe(1);
     await expect(publishDialog.getByText('AI 제안이에요')).toBeVisible();
 
