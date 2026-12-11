@@ -286,11 +286,6 @@ class ImageCleanupJobIT extends StorageIntegrationTestBase {
         public Set<String> deleteAll(Collection<String> keys) {
             return real.deleteAll(keys);
         }
-
-        @Override
-        public void put(String key, String contentType, long size, InputStream content) {
-            real.put(key, contentType, size, content);
-        }
     }
 
     /** 키 하나의 삭제만 실패로 돌려준다. */

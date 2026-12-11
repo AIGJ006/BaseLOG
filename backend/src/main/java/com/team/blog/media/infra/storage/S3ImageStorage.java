@@ -17,7 +17,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.core.exception.SdkClientException;
-import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.Delete;
 import software.amazon.awssdk.services.s3.model.DeleteObjectsResponse;
@@ -168,22 +167,6 @@ public class S3ImageStorage implements ImageStorage {
             log.warn("저장소에서 지우지 못한 객체가 있습니다: {}개", failed.size());
         }
         return failed;
-    }
-
-    @Override
-    public void put(String key, String contentType, long size, InputStream content) {
-        try {
-            s3.putObject(
-                    b ->
-                            b.bucket(bucket)
-                                    .key(key)
-                                    .contentType(contentType)
-                                    .contentLength(size)
-                                    .cacheControl(CACHE_CONTROL),
-                    RequestBody.fromInputStream(content, size));
-        } catch (S3Exception | SdkClientException e) {
-            throw unavailable("put", e);
-        }
     }
 
     private static StorageUnavailableException unavailable(String operation, Exception e) {

@@ -19,7 +19,6 @@ import org.springframework.validation.annotation.Validated;
  * ck_image_size}·{@code ck_image_thumb_size}보다 크면 INSERT가 실패하므로 기동 실패로 알림), 저장소 키가 비면 기동 실패. 비밀값은
  * 환경 변수({@code BLOG_IMAGE_STORAGE_ACCESS_KEY}·{@code BLOG_IMAGE_STORAGE_SECRET_KEY})로만 넣는다.
  *
- * @param uploadMode 업로드 방식 (research R2: 운영 점검 10번이 실패하면 {@code PROXY})
  * @param quotaBytes 1인 저장 공간 (FR-013, 1GB)
  * @param dailyLimit 하루 presign 장수 (FR-013, 한국 시간 0시 기준)
  * @param perMinuteLimit 1분 presign 장수 (FR-011)
@@ -47,7 +46,6 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 @ConfigurationProperties("blog.image")
 public record ImageProperties(
-        @NotNull @DefaultValue("DIRECT") UploadMode uploadMode,
         @Min(1) @DefaultValue("1073741824") long quotaBytes,
         @Min(1) @DefaultValue("200") int dailyLimit,
         @Min(1) @DefaultValue("20") int perMinuteLimit,
@@ -70,14 +68,6 @@ public record ImageProperties(
         @Min(1024) @DefaultValue("65536") int inspectHeadBytes,
         @Valid @NotNull @DefaultValue Cleanup cleanup,
         @Valid @NotNull Storage storage) {
-
-    /** 업로드 방식 (research R2). */
-    public enum UploadMode {
-        /** 브라우저가 저장소 Presigned PUT 주소로 직접 올린다 (기본). */
-        DIRECT,
-        /** 서버 경유 ({@code PUT /api/images/{imageId}/content}) — 운영 저장소 CORS가 막힐 때. */
-        PROXY
-    }
 
     /**
      * @param cron 실행 시각 ({@code blog.time-zone} 기준, 기본 매일 03:30)

@@ -112,13 +112,4 @@ class S3ImageStorageIT extends StorageIntegrationTestBase {
                                 .statusCode())
                 .isEqualTo(403);
     }
-
-    @Test
-    void 서버가_받은_바이트를_그대로_올린다() {
-        String key = newKey("gif");
-        storage.put(key, "image/gif", BODY.length, new java.io.ByteArrayInputStream(BODY));
-        assertThat(MinioContainerSupport.read(key)).isEqualTo(BODY);
-        assertThat(storage.head(key).orElseThrow().cacheControl())
-                .isEqualTo(ImageStorage.CACHE_CONTROL);
-    }
 }
