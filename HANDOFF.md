@@ -402,4 +402,4 @@ cd ..\backend
 - **릴리스 준비 예약**: 2026-10-16부터 이미 꺼져 있습니다. [8-3](#8-3-릴리스와-배포) 절차를 직접 따릅니다.
 - **Claude 프로젝트의 파일과 작업 메모**: 화면 캡처, 보고서, 포트폴리오 자료, 보안 핫스팟 판정 기록은 저장소에 없습니다. 필요하면 구독이 끝나기 전에 내려받으세요.
 
-GitHub Actions(시험, 배포, 릴리스, SonarQube 분석)와 CodeRabbit 리뷰는 Claude와 별개로 동작합니다.
+GitHub Actions(시험, 배포, 릴리스, SonarQube 분석)는 Claude와 별개로 동작합니다. CodeRabbit은 연결돼 있지만 별이 10개 미만인 저장소라 자동 리뷰를 하지 않는다고 안내합니다(PR #207). 필요하면 PR의 CodeRabbit 댓글에서 "Trigger review"를 체크합니다. [코드]
